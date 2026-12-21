@@ -1163,6 +1163,7 @@
       }
       r.linkMount = isEl(f.linkMount) ? f.linkMount : (f.picture.parentElement || f.card);
       r.linkPlacement = ['inline', 'line-end', 'none'].includes(f.linkPlacement) ? f.linkPlacement : 'overlay';
+      r.pickMount = isEl(f.pickMount) ? f.pickMount : null;
       r.stacked = f.stacked === true;
       r.avoid = Array.isArray(f.avoid) ? f.avoid.filter(isEl) : null;
       r.gradeMount = isEl(f.gradeMount) ? f.gradeMount : null;
@@ -1357,7 +1358,7 @@
     };
     const listed = [...records.values()]
       .filter((r) => r.card.isConnected && r.picture?.isConnected && !seen.has(r.listingId) && seen.add(r.listingId))
-      .map((r) => ({ ...at(r.card), card: { listingId: r.listingId, card: r.card, picture: r.picture, item: items.get(r.listingId), resolved: resolved.get(r.listingId), stacked: r.stacked === true } }));
+      .map((r) => ({ ...at(r.card), card: { listingId: r.listingId, card: r.card, picture: r.picture, mount: r.pickMount, item: items.get(r.listingId), resolved: resolved.get(r.listingId), stacked: r.stacked === true } }));
     // A card that matched no item cannot be drawn; the picker marks it.
     const lost = [...unmatched.values()]
       .filter((u) => u.card.isConnected && u.picture.isConnected)

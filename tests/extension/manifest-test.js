@@ -23,7 +23,7 @@ function main() {
   try { m = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8')); } catch (err) { console.log(`  ${err.message}`); }
   ok('manifest.json is valid JSON', m);
   if (!m) return;
-  check('Manifest V3, named Inspekt Lens at version 1.1.0', [m.manifest_version, m.name, m.version], [3, 'Inspekt Lens', '1.1.0']);
+  check('Manifest V3, named Inspekt Lens at version 1.2.0', [m.manifest_version, m.name, m.version], [3, 'Inspekt Lens', '1.2.0']);
   ok('a description of 132 characters or fewer (the Chrome Web Store limit) that does not call it a local build', typeof m.description === 'string' && m.description.length <= 132 && !/local|never published/i.test(m.description));
   check('a module service worker', [m.background?.service_worker, m.background?.type], ['background.js', 'module']);
   check('  and the same file as background.scripts, for Firefox (Chrome 121 and later ignores scripts beside a service worker)', m.background?.scripts, ['background.js']);
@@ -54,7 +54,7 @@ function main() {
       && /unpacked = \(await chrome\.management\.getSelf\(\)\)\.installType === 'development'/.test(popupJs) && /\$\('localTag'\)\.hidden = !unpacked;/.test(popupJs));
   ok('  and every line that names config.local.json is behind it', [...popupJs.matchAll(/^.*config\.local\.json.*$/gm)].map((x) => x[0])
     .filter((l) => !/^\s*\/\//.test(l)).every((l) => /unpacked \?|key\.source === 'config'/.test(l)));
-  const SITE_HOSTS = { csfloat: 'csfloat.', tradeit: 'tradeit.', dmarket: 'dmarket.', marketcsgo: 'market.csgo.', steam: 'steamcommunity.' };
+  const SITE_HOSTS = { csfloat: 'csfloat.', tradeit: 'tradeit.', dmarket: 'dmarket.', marketcsgo: 'market.csgo.', steam: 'steamcommunity.', 'steam-market': 'steamcommunity.com/market/' };
   const originPattern = (p) => p.replace(/^(https:\/\/[^/]+)\/.*$/, '$1/*');
   for (const site of Object.keys(SITE_HOSTS)) {
     const entries = m.content_scripts.filter((cs) => cs.matches.some((p) => p.includes(SITE_HOSTS[site])));
@@ -94,8 +94,9 @@ function main() {
   check('content/frame-host.html and .js: one web_accessible_resources entry of their own, for https://steamcommunity.com/* alone',
     hosts.map((w) => [w.resources, w.matches]), [[['content/frame-host.html', 'content/frame-host.js'], ['https://steamcommunity.com/*']]]);
   const steamScripts = (m.content_scripts ?? []).filter((cs) => cs.js.includes('sites/steam.js') || (cs.js.includes('content/isolated.js') && cs.matches.some((p) => p.includes('steamcommunity.'))));
-  check('Steam: both halves run on the inventory pages only',
-    steamScripts.map((cs) => cs.matches), [0, 1].map(() => ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*']));
+  check('Steam: both halves run on the inventory pages, and the isolated one on CS2 market listing pages, and nowhere else',
+    steamScripts.map((cs) => cs.matches), [...[0, 1].map(() => ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*']),
+      ['https://steamcommunity.com/market/listings/730/*']]);
   const connects = (m.content_scripts ?? []).filter((cs) => cs.js.includes('content/connect.js'));
   check('content/connect.js: one entry, the top frame of inspekt.gg/dashboard only, isolated, at document_idle',
     connects.map((cs) => [cs.matches, cs.js, cs.all_frames ?? false, cs.run_at, cs.world ?? 'ISOLATED']),

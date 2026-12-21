@@ -99,6 +99,9 @@
 //                          this URL carries listings
 //     parse(json, url)     the parsed JSON body -> raw items (normalizeItem
 //                          runs on each one in both worlds)
+//     read(res)            optional: a copy of a claimed fetch Response -> a
+//                          promise of what parse() takes, where the body is
+//                          not one JSON document (Steam's in-app page load)
 //     fromPage(win)        optional: items the page shipped inline (a
 //                          server-rendered state blob), read once at
 //                          DOMContentLoaded
@@ -131,6 +134,9 @@
 //                            'none': the card takes no pill, only the render
 //                            (a Steam inventory tile: the item's panel has
 //                            the controls).
+//                 pickMount  optional: what Compare's pick frame covers, where
+//                            the picture's parent must not be made relative
+//                            (a row of Steam's list view)
 //                 stacked    true when the card's markup shows a stack of
 //                            identical items (tradeit.gg's count badge).
 //                            Compare does not pick it and says to open it.

@@ -1,6 +1,11 @@
 # Changelog
 
-Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4.
+Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4. 1.2.0 is not in the stores yet, and its date is that of this source.
+
+## 1.2.0 - 2026-12-21
+
+- Lens works on the CS2 listing pages of the Steam Community Market. Each listing gets the Inspekt 3D button. With a key, listings show a render, an item's own view gets HQ, and Compare works on the list.
+- No new site access. The market pages are inside the access to `https://steamcommunity.com/*` that 1.1.0 has.
 
 ## 1.1.0 - 2026-12-10
 

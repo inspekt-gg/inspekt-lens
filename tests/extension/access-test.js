@@ -19,7 +19,7 @@ const MARKETS = [
   'https://csfloat.com/*', 'https://*.csfloat.com/*', 'https://tradeit.gg/*', 'https://*.tradeit.gg/*',
   'https://dmarket.com/*', 'https://www.dmarket.com/*', 'https://market.csgo.com/*',
 ];
-const STEAM_INVENTORIES = ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*'];
+const STEAM_PAGES = ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*', 'https://steamcommunity.com/market/listings/730/*'];
 
 function manifestChecks() {
   console.log('\n1. what the manifest asks for');
@@ -32,9 +32,9 @@ function manifestChecks() {
   check('the one permission is storage', m.permissions, ['storage']);
   check('host access: inspekt.gg, the four markets and steamcommunity.com', extra(m.host_permissions, [INSPEKT, ...MARKETS, 'https://steamcommunity.com/*']), []);
   const scripts = m.content_scripts.flatMap((c) => c.matches);
-  check('scripts run on the four markets, on Steam inventory pages and on two pages of inspekt.gg',
-    extra(scripts, [...MARKETS, ...STEAM_INVENTORIES, 'https://inspekt.gg/embed*', 'https://inspekt.gg/dashboard*']), []);
-  check('  on Steam, on inventory pages alone', unique(scripts.filter((p) => p.includes('steamcommunity'))), [...STEAM_INVENTORIES].sort());
+  check('scripts run on the four markets, on Steam inventory and CS2 market listing pages and on two pages of inspekt.gg',
+    extra(scripts, [...MARKETS, ...STEAM_PAGES, 'https://inspekt.gg/embed*', 'https://inspekt.gg/dashboard*']), []);
+  check('  on Steam, on those pages alone', unique(scripts.filter((p) => p.includes('steamcommunity'))), [...STEAM_PAGES].sort());
   check('extension files are readable from the same markets and steamcommunity.com',
     extra(m.web_accessible_resources.flatMap((w) => w.matches), [...MARKETS, 'https://steamcommunity.com/*']), []);
 }
@@ -88,7 +88,8 @@ function addressChecks() {
 function accountChecks() {
   console.log('\n4. the account');
   check('no cookie, no site storage', found(/(document\.cookie|cookieStore|chrome\.cookies|browser\.cookies|\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b)/g), []);
-  check('no Steam session id, trade, market or login address', found(/(g_sessionID|sessionid|steamLogin|g_steamID|tradeoffer|sellitem|market\/|\/login|partnerinventory|oauth_token|webapi_token)/gi), []);
+  check('no Steam session id, trade, sell, buy or login address', found(/(g_sessionID|sessionid|steamLogin|g_steamID|tradeoffer|sellitem|buylisting|\/login|partnerinventory|oauth_token|webapi_token)/gi), []);
+  check('  Steam\'s market: the start of its pages\' paths, and the path of the one answer it reads', found(/(market\/\w*)/gi), ['content/isolated.js: market/', 'sites/steam-market.js: market/actions']);
   check('no code built from text, and no HTML written from text',
     found(/(\beval\s*\(|new Function|\bFunction\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|DOMParser|setTimeout\(\s*['"`])/g), []);
   check('chrome.*: storage, messages, tabs and the extension\'s own state',

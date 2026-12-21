@@ -9,8 +9,8 @@
 // page's own scripts run. This one script is the isolated entry, and it
 // imports the rest in order. A module import is not a content-script
 // injection, so the shared files run here too. They are listed in
-// web_accessible_resources for the four markets and Steam, which is what an
-// import from a content script needs.
+// web_accessible_resources for every site we run on, which is what an import
+// from a content script needs.
 //
 // The imports finish after document_start. Nothing is lost: the MAIN world
 // keeps every item it has seen and replays them when content/runtime.js says
@@ -20,7 +20,9 @@
   'use strict';
   const SITES = { 'csfloat.com': 'csfloat', 'tradeit.gg': 'tradeit', 'dmarket.com': 'dmarket', 'market.csgo.com': 'marketcsgo', 'steamcommunity.com': 'steam' };
   const host = location.hostname.toLowerCase().replace(/^www\./, '');
-  const site = Object.hasOwn(SITES, host) ? `sites/${SITES[host]}.js` : null;
+  const steamMarket = host === 'steamcommunity.com' && location.pathname.startsWith('/market/');
+  const name = steamMarket ? 'steam-market' : Object.hasOwn(SITES, host) ? SITES[host] : null;
+  const site = name ? `sites/${name}.js` : null;
   if (!site) return;
   const files = ['content/adapter-api.js', 'content/swap.js', 'content/theme.js', 'content/modal.js', site, 'content/hq.js', 'content/compare.js', 'content/runtime.js'];
   (async () => {

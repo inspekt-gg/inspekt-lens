@@ -109,10 +109,10 @@ $('compareStart').addEventListener('click', async () => {
     const r = await chrome.tabs.sendMessage(tabId, { type: 'compare-start' });
     if (r?.ok) { window.close(); return; }
     say(r?.reason === 'not_a_list_page'
-      ? 'Open CSFloat\'s market, a tradeit.gg store or trade page, or a DMarket item list to compare its items.'
+      ? 'Open CSFloat\'s market, a tradeit.gg store or trade page, a DMarket item list or a Steam Market item page to compare its items.'
       : 'This page is still loading. Try again in a moment.');
   } catch {
-    say('Compare works on CSFloat\'s market, tradeit.gg\'s store and trade pages and DMarket\'s item lists.');
+    say('Compare works on CSFloat\'s market, tradeit.gg\'s store and trade pages, DMarket\'s item lists and Steam Market item pages.');
   }
 });
 $('sessionCap').addEventListener('change', (e) => {

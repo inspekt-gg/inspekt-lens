@@ -1,0 +1,85 @@
+{
+ "_note": "Made-up listings in the shape that Steam's Community Market page code of 21 December 2026 reads: the `listings` of a `market_item_search` query and of a `QueryListingsForItem` answer. The field names come from that code, which was run offline on these listings. Every listing id, asset id, float, pattern, price, name tag and certificate is made up. Fields the adapter does not read are left out.",
+ "first": [
+  {
+   "listingid": "9000000000000000001",
+   "asset": {
+    "appid": 730, "contextid": "2", "assetid": "50000000001", "amount": 1,
+    "asset_properties": [
+     { "propertyid": 1, "int_value": "333" },
+     { "propertyid": 2, "float_value": 0.647109926 },
+     { "propertyid": 6, "string_value": "58405F78C25A705D685C60A789CEA15B18955A3A52505848BD7E45959494653A5D505A48887F595A5B5C" }
+    ]
+   },
+   "description": { "appid": 730, "market_hash_name": "AK-47 | Redline (Battle-Scarred)" },
+   "bMine": false, "strSubtotal": "$27.11", "unPricePerUnit": 2711, "unFeePerUnit": 0, "eCurrency": 1
+  },
+  {
+   "listingid": "9000000000000000002",
+   "asset": {
+    "appid": 730, "contextid": "2", "assetid": "50000000002", "amount": 1,
+    "asset_properties": [
+     { "propertyid": 1, "int_value": "661" },
+     { "propertyid": 2, "float_value": 0.153218001 },
+     { "propertyid": 6, "string_value": "58405F78C25A705D685C60F692ABA85B18CD5D595A5B5C" }
+    ]
+   },
+   "description": { "appid": 730, "market_hash_name": "AK-47 | Redline (Field-Tested)" },
+   "bMine": false, "strSubtotal": "$61.20", "unPricePerUnit": 6120, "unFeePerUnit": 0, "eCurrency": 1
+  },
+  {
+   "listingid": "9000000000000000003",
+   "asset": {
+    "appid": 730, "contextid": "2", "assetid": "50000000003", "amount": 1,
+    "asset_properties": [
+     { "propertyid": 1, "int_value": "662" },
+     { "propertyid": 2, "float_value": 0.153218001 },
+     { "propertyid": 6, "string_value": "58405F78C25A705D685160F692ABA85B18CE5D10580868595A5B5C" }
+    ]
+   },
+   "description": { "appid": 730, "market_hash_name": "StatTrak™ AK-47 | Redline (Field-Tested)" },
+   "bMine": false, "strSubtotal": "$61.20", "unPricePerUnit": 6120, "unFeePerUnit": 0, "eCurrency": 1
+  },
+  {
+   "listingid": "9000000000000000005",
+   "asset": {
+    "appid": 730, "contextid": "2", "assetid": "50000000005", "amount": 1,
+    "asset_properties": [
+     { "propertyid": 1, "int_value": "999" },
+     { "propertyid": 2, "float_value": 0.101 },
+     { "propertyid": 5, "string_value": "Example Tag" },
+     { "propertyid": 6, "string_value": "58405F78C25A705D685C60CFEAE3B65B18BF5F595A5B5C" }
+    ]
+   },
+   "description": { "appid": 730, "market_hash_name": "AK-47 | Redline (Minimal Wear)" },
+   "bMine": false, "strSubtotal": "$183.50", "unPricePerUnit": 18350, "unFeePerUnit": 0, "eCurrency": 1
+  },
+  {
+   "listingid": "9000000000000000006",
+   "asset": {
+    "appid": 730, "contextid": "2", "assetid": "50000000006", "amount": 1,
+    "asset_properties": [
+     { "propertyid": 1, "int_value": "5" },
+     { "propertyid": 2, "float_value": 0.4001 }
+    ]
+   },
+   "description": { "appid": 730, "market_hash_name": "AK-47 | Redline (Well-Worn)" },
+   "bMine": false, "strSubtotal": "$25.00", "unPricePerUnit": 2500, "unFeePerUnit": 0, "eCurrency": 1
+  }
+ ],
+ "next": [
+  {
+   "listingid": "9000000000000000004",
+   "asset": {
+    "appid": 730, "contextid": "2", "assetid": "50000000004", "amount": 1,
+    "asset_properties": [
+     { "propertyid": 1, "int_value": "12" },
+     { "propertyid": 2, "float_value": 0.247109926 },
+     { "propertyid": 6, "string_value": "58405F78C25A705D685C60BACCACAB5B1854FA594F50584850655858D8671D58585818155858181808A6C75D595A5B5C" }
+    ]
+   },
+   "description": { "appid": 730, "market_hash_name": "AK-47 | Redline (Field-Tested)" },
+   "bMine": false, "strSubtotal": "39,99€", "unPricePerUnit": 3999, "unFeePerUnit": 0, "eCurrency": 3
+  }
+ ]
+}

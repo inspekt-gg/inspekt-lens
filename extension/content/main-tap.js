@@ -58,6 +58,8 @@
     try { publish(tap.parse(json, url)); } catch { /* the adapter's bug, not the page's */ }
   }
 
+  const readBody = typeof tap.read === 'function' ? (res) => tap.read(res) : (res) => res.json();
+
   const toUrl = (input) => {
     try {
       const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input?.url;
@@ -79,7 +81,7 @@
         // 2026 every offers list failed that way (AbortError) and DMarket got
         // no buttons. The page's own read of the body is left untouched.
         if (claims(url, method)) {
-          return p.then((res) => (!res || !res.ok ? res : res.clone().json().then(
+          return p.then((res) => (!res || !res.ok ? res : readBody(res.clone()).then(
             (json) => { handle(json, url); return res; },
             (err) => { console.debug('inspekt-lens: could not read', url.pathname, err); return res; },
           )));

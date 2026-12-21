@@ -303,10 +303,12 @@ if (L && !L.compare) {
   }
 
   // ---- the pick overlays ---------------------------------------------------------------
+  const mountOf = (c) => c.mount ?? c.picture?.parentElement;
+
   // Whether the overlay a card has is still in place over its picture.
   function inPlace(c) {
     const p = overlays.get(c.card);
-    return Boolean(p && p.mount === c.picture?.parentElement && p.host.parentNode === p.mount);
+    return Boolean(p && p.mount === mountOf(c) && p.host.parentNode === p.mount);
   }
 
   function flip(id) {
@@ -371,7 +373,7 @@ if (L && !L.compare) {
     const fresh = [];
     for (const c of shown) {
       if (inPlace(c)) continue;
-      const mount = c.picture?.parentElement;
+      const mount = mountOf(c);
       if (!mount || !mount.isConnected) continue;
       let position = '';
       try { position = win ? win.getComputedStyle(mount).position : ''; } catch { /* none */ }

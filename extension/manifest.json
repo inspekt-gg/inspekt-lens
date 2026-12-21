@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Inspekt Lens",
-  "version": "1.1.0",
-  "description": "Free 3D view of CS2 skins on Steam inventories, CSFloat, tradeit.gg, DMarket and Market.CSGO. With a key: renders, HQ and Compare.",
+  "version": "1.2.0",
+  "description": "Free 3D view of CS2 skins on Steam, CSFloat, tradeit.gg, DMarket and Market.CSGO. With a key: renders, HQ and Compare.",
   "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
@@ -167,6 +167,27 @@
     },
     {
       "matches": [
+        "https://steamcommunity.com/market/listings/730/*"
+      ],
+      "js": [
+        "content/adapter-api.js",
+        "sites/steam-market.js",
+        "content/main-tap.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://steamcommunity.com/market/listings/730/*"
+      ],
+      "js": [
+        "content/isolated.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "https://inspekt.gg/embed*"
       ],
       "js": [
@@ -201,6 +222,7 @@
         "sites/dmarket.js",
         "sites/marketcsgo.js",
         "sites/steam.js",
+        "sites/steam-market.js",
         "lib/compare.js",
         "lib/fade.js",
         "lib/blue-gem.js",

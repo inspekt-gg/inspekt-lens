@@ -1,6 +1,8 @@
 # Inspekt Lens
 
-Inspekt Lens is a browser extension that opens CS2 items in 3D on CSFloat, tradeit.gg, DMarket, Market.CSGO and Steam inventory pages. With a key from [inspekt.gg](https://inspekt.gg) it also shows a render of each item in place of the site's picture and compares up to 12 listings side by side. This repository holds the source of version 1.1.0, the build, and a script that compares your installed copy with it.
+Inspekt Lens is a browser extension that opens CS2 items in 3D on CSFloat, tradeit.gg, DMarket, Market.CSGO, the Steam Community Market and Steam inventory pages. With a key from [inspekt.gg](https://inspekt.gg) it also shows a render of each item in place of the site's picture and compares up to 12 listings side by side. This repository holds the source of version 1.2.0, the build, and a script that compares your installed copy with it.
+
+On 21 December 2026 the stores serve 1.1.0. They serve 1.2.0 after it passes their reviews. The source of 1.1.0 is at the tag `v1.1.0`.
 
 ## Install
 
@@ -12,14 +14,14 @@ How to use it: [inspekt.gg/docs/extension](https://inspekt.gg/docs/extension).
 
 ## What Lens can and cannot do
 
-These answers describe the code of version 1.1.0.
+These answers describe the code of version 1.2.0.
 
 | Can Lens | Answer |
 | --- | --- |
 | read your cookies or your Steam session? | No. No code reads them, and [`"permissions"`](extension/manifest.json#L25) asks for `storage` only. |
-| send a trade or accept an offer? | No. It has no code for either, and it does not run on trade offer pages. |
+| send a trade, accept an offer, or buy or sell an item? | No. It has no code for any of these, and it does not run on trade offer pages. |
 | change your inventory? | No. It changes the pictures on your screen. |
-| call Steam? | It sends no request to Steam. It reads the answer to the request the inventory page makes. When Lens puts Steam's picture back, the browser can load that picture again. |
+| call Steam? | It sends no request to Steam. It reads the answers to the requests the page makes, and on a market page the listings the page came with. When Lens puts Steam's picture back, the browser can load that picture again. |
 | load code from the network? | Partly. The extension runs only its own files. The 3D window is a frame of `https://inspekt.gg/embed`. The scripts of that page come from inspekt.gg, are not in this repository, and can change without an update of Lens. The browser keeps the frame from reading the page around it. |
 | send data to a host other than inspekt.gg? | No. The page inside the 3D frame also loads its files from `cdn.inspekt.gg` and can load item pictures from Steam's picture hosts. |
 
@@ -27,12 +29,22 @@ These answers describe the code of version 1.1.0.
 
 ### On Steam
 
-Lens runs on two addresses, [`https://steamcommunity.com/id/*/inventory*`](extension/manifest.json#L147) and [`https://steamcommunity.com/profiles/*/inventory*`](extension/manifest.json#L148). There it:
+Lens runs on three addresses: [`https://steamcommunity.com/id/*/inventory*`](extension/manifest.json#L147), [`https://steamcommunity.com/profiles/*/inventory*`](extension/manifest.json#L148) and [`https://steamcommunity.com/market/listings/730/*`](extension/manifest.json#L170). On all three it passes the page's own requests on unchanged, in [`window.fetch = function fetch(input, init)`](extension/content/main-tap.js#L73) and [`XHR.prototype.send = function ()`](extension/content/main-tap.js#L104).
 
-1. passes the page's own requests on unchanged, in [`window.fetch = function fetch(input, init)`](extension/content/main-tap.js#L71) and [`XHR.prototype.send = function ()`](extension/content/main-tap.js#L102), and reads the one answer that [`INVENTORY.test(url.pathname)`](extension/sites/steam.js#L118) picks: the inventory list
+On an inventory page it:
+
+1. reads the one answer that [`INVENTORY.test(url.pathname)`](extension/sites/steam.js#L118) picks: the inventory list
 2. takes each item's name, picture address, pattern, wear, name tag, asset id and inspect link in [`function parse(json)`](extension/sites/steam.js#L77)
 3. adds its buttons to the panel of the item you click, and with a key replaces item pictures in [`el.setAttribute('src', dataUrl)`](extension/content/swap.js#L86)
 4. opens the 3D window over the page when you click its button
+
+On a CS2 listing page of the Community Market it:
+
+1. reads the data the page came with, in [`fromPage: (win) =>`](extension/sites/steam-market.js#L103), and the answers that [`LISTINGS.test(url.pathname) ||`](extension/sites/steam-market.js#L98) picks: a listing page and the next listings of a list
+2. finds the listings in them, in [`function listingsIn(part)`](extension/sites/steam-market.js#L62). The page's data can also hold details of your account. Lens passes none of them on.
+3. takes each listing's id, item name, price, pattern, wear, name tag and inspect certificate in [`function itemOf(listing)`](extension/sites/steam-market.js#L42), and nothing about the seller
+4. adds its buttons to the listings, and with a key draws its renders over their pictures
+5. opens the 3D window over the page when you click its button
 
 ### What it sends to inspekt.gg
 
@@ -55,7 +67,9 @@ Before a render request, [`url.startsWith(STILL_PREFIX)`](extension/background.j
 
 Browsers use one fixed sentence for access to a site. Lens reads the item data on the pages it runs on, and changes those pages by adding buttons and pictures.
 
-The access is wider than what the code does. The manifest names all of [`https://steamcommunity.com/*`](extension/manifest.json#L37), and the scripts run only on the two inventory addresses. An extension with this access could read more of those pages, so check the code, and check that your copy is this code.
+Version 1.2.0 asks for the same access as 1.1.0. The market pages on Steam are inside it.
+
+The access is wider than what the code does. The manifest names all of [`https://steamcommunity.com/*`](extension/manifest.json#L37), and the scripts run only on the three addresses above. An extension with this access could read more of those pages, so check the code, and check that your copy is this code.
 
 ## Check your installed copy
 
@@ -67,10 +81,12 @@ cd inspekt-lens
 node tools/verify.js "<your copy>"
 ```
 
+For a 1.1.0 copy, run `git checkout v1.1.0` before the script. The browser's extension page shows your version.
+
 | Browser | Your copy |
 | --- | --- |
-| Chrome | Open `chrome://version`. In the Profile Path folder: `Extensions/ddanhiacpjpjnbjibjjpnmeoieplfioi/1.1.0_0` |
-| Edge | Open `edge://version`. In the Profile Path folder: `Extensions/haeejpgfiogkcgpcfejajpfljfdiagii/1.1.0_0` |
+| Chrome | Open `chrome://version`. In the Profile Path folder: `Extensions/ddanhiacpjpjnbjibjjpnmeoieplfioi/<version>_0` |
+| Edge | Open `edge://version`. In the Profile Path folder: `Extensions/haeejpgfiogkcgpcfejajpfljfdiagii/<version>_0` |
 | Firefox | Open `about:support`. In the Profile Folder: `extensions/extension@inspekt.gg.xpi` |
 
 Or download a store's package and check the file:
@@ -97,14 +113,14 @@ node tools/extension-build.js
 
 It writes two store packages and the same two unpacked in `dist/`. The files go in as they are, with no minifier and no bundler. The manifest loses the keys the other browser uses.
 
-sha256 of version 1.1.0, the same with Node 20, 22 and 24 on x64:
+sha256 of version 1.2.0, the same with Node 20, 22 and 24 on x64:
 
 ```
-79c1f95a9983d3e233a118cc96ae567491451fc007906e719ad436c0831c0f8e  inspekt-lens-chrome-1.1.0.zip
-907e14bf8bda998036d98a00dbaef9b7ab8b51bb780c9cb4ff5988d41f9b7040  inspekt-lens-firefox-1.1.0.zip
+344b99ca9bcf469bb468de54298610f854cb2899978d97de6c25e81e2425e8c3  inspekt-lens-chrome-1.2.0.zip
+7f3ec656dc8481ad0c987e4092ed9734fe21a8d9ec53eb0e0ae44f1a6c06002b  inspekt-lens-firefox-1.2.0.zip
 ```
 
-These are the files sent to the stores. Edge gets the Chrome one. Each store signs its package again, so the sum of a store download differs. Use `tools/verify.js` for those.
+These are the files for the stores. Edge gets the Chrome one. Each store signs its package again, so the sum of a store download differs. Use `tools/verify.js` for those.
 
 To run your own build, open `chrome://extensions`, turn on Developer mode and load `dist/inspekt-lens-chrome` with Load unpacked.
 
@@ -128,6 +144,6 @@ MIT. Copyright 2026 Inspekt. The licence does not cover the names "Inspekt" and 
 
 `extension/lib/fade.js` is a port of [csgo-fade-percentage-calculator](https://github.com/chescos/csgo-fade-percentage-calculator) 2.0.0, MIT, Copyright (c) 2022 chescos. Its licence is in the file.
 
-The files in `tests/extension/samples/` are cut from answers and pages of the markets and Steam, with ids and names removed or invented. Their text and picture addresses belong to those sites.
+The files in `tests/extension/samples/` are cut from answers and pages of the markets and Steam, with ids and names removed or invented, or are made up in their shape. Their text and picture addresses belong to those sites.
 
 Inspekt Lens is independent of the sites it runs on and is not affiliated with Valve or Steam.
