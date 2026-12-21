@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inspekt Lens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand" role="img" aria-label="Inspekt Lens">
+      <!-- web/public/brand/icon.svg and wordmark.svg, path for path -->
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="mark-bracket" d="M2 4L10 4L10 8L6 8L6 24L10 24L10 28L2 28ZM30 4L22 4L22 8L26 8L26 24L22 24L22 28L30 28Z"/>
+        <path class="mark-item" d="M16 9L23 16L16 23L9 16Z"/>
+        <path class="mark-lit" d="M16 9L16 23L9 16Z"/>
+      </svg>
+      <svg class="brand-word" viewBox="0 0 581 100" aria-hidden="true">
+        <path fill-rule="evenodd" d="M0 0L17 0L17 100L0 100ZM37 0L54 0L94 66L94 0L111 0L111 100L94 100L54 34L54 100L37 100ZM147 0L205 0L205 17L154.04 17L148 23.04L148 35.46L154.04 41.5L189 41.5L205 57.5L205 84L189 100L131 100L131 83L181.96 83L188 76.96L188 64.54L181.96 58.5L147 58.5L131 42.5L131 16ZM225 0L283 0L299 16L299 44L283 60L242 60L242 100L225 100ZM242 17L275.96 17L282 23.04L282 36.96L275.96 43L242 43ZM319 0L393 0L393 17L336 17L336 41.5L383 41.5L383 58.5L336 58.5L336 83L393 83L393 100L319 100ZM413 0L430 0L430 46L487 0L487 21.85L452.11 50L487 78.15L487 100L430 54L430 100L413 100ZM507 0L581 0L581 17L552.5 17L552.5 100L535.5 100L535.5 17L507 17Z"/>
+      </svg>
+      <span class="product">Lens</span>
+    </span>
+    <span class="tag" id="localTag" title="Loaded unpacked on this computer, never published" hidden>Local</span>
+  </header>
+
+  <main>
+    <!-- Shown only while the browser withholds the extension's site access (Firefox lets a user switch it off in about:addons; Chrome has "on click"). popup.js checkAccess. -->
+    <section class="card" id="accessCard" hidden>
+      <small class="note" id="accessNote">Lens has no access to one or more of its sites (CSFloat, tradeit.gg, DMarket, Market.CSGO, Steam) and does nothing there.</small>
+      <button id="accessGrant" class="btn accent">Allow access</button>
+    </section>
+
+    <section class="card">
+      <label class="switch-row">
+        <span class="text">
+          <b>Render grid pictures</b>
+          <small id="renderNote">Queues renders on the inspekt.gg farm. Every render spends the key's monthly quota.</small>
+        </span>
+        <input type="checkbox" id="renderGrid" class="switch">
+      </label>
+      <label class="switch-row">
+        <span class="text">
+          <b>View in 3D links</b>
+          <small>A 3D button on each item.</small>
+        </span>
+        <input type="checkbox" id="viewIn3d" class="switch">
+      </label>
+      <div class="opens" id="opensRow">
+        <span class="label" id="opensLabel">Opens</span>
+        <div class="seg" role="radiogroup" aria-labelledby="opensLabel">
+          <label><input type="radio" name="view3dOpens" value="modal"><span>On the page</span></label>
+          <label><input type="radio" name="view3dOpens" value="tab"><span>New tab</span></label>
+        </div>
+      </div>
+      <small id="opensNote" class="note"></small>
+      <!-- extension-tier and extension-compare: two more buttons on the page,
+           as chips in one row, shown once there is a key (popup.js renderKey):
+           both need one, and with no key the popup stays under Chrome's 600 px. -->
+      <div class="opens extras" id="extrasRow" role="group" aria-labelledby="extrasLabel">
+        <span class="label" id="extrasLabel">Also</span>
+        <div class="seg chips">
+          <label title="An HQ button on an item's own view shows its front and back at 1200 x 630: two renders"><input type="checkbox" id="hqButton"><span>HQ front and back</span></label>
+          <label title="A Compare button on a list page: pick up to 12 listings and see them side by side, one render a still"><input type="checkbox" id="compareButton"><span>Compare</span></label>
+        </div>
+      </div>
+      <!-- Where the Compare button floats on the page: the six places as a 3 x 2
+           grid laid out like the page. Kept in storage.sync (popup.js). -->
+      <div class="opens extras" id="positionRow" role="radiogroup" aria-labelledby="positionLabel">
+        <span class="label" id="positionLabel">Compare button position</span>
+        <div class="seg grid" id="positionGrid">
+          <label title="Top left"><input type="radio" name="comparePosition" value="top-left"><span><i></i><b>Top left</b></span></label>
+          <label title="Top centre"><input type="radio" name="comparePosition" value="top-center"><span><i></i><b>Top centre</b></span></label>
+          <label title="Top right"><input type="radio" name="comparePosition" value="top-right"><span><i></i><b>Top right</b></span></label>
+          <label title="Bottom left"><input type="radio" name="comparePosition" value="bottom-left"><span><i></i><b>Bottom left</b></span></label>
+          <label title="Bottom centre"><input type="radio" name="comparePosition" value="bottom-center"><span><i></i><b>Bottom centre</b></span></label>
+          <label title="Bottom right"><input type="radio" name="comparePosition" value="bottom-right"><span><i></i><b>Bottom right</b></span></label>
+        </div>
+      </div>
+      <small id="positionNow" class="note"></small>
+      <!-- 1.0.4: Connect opens the dashboard, whose content script (content/connect.js)
+           hands the key over. Shown with no secret key or a key the server no
+           longer knows (popup.js renderConnect); the key card's dashboard link
+           shows otherwise. Here, so the popup with no key fits in 600 px. -->
+      <div id="connectRow" hidden>
+        <div class="buttons"><button id="connect" class="btn accent">Connect to inspekt.gg</button></div>
+        <small id="connectNote" class="note">Opens your dashboard. Sign in, then press Connect Lens.</small>
+      </div>
+    </section>
+
+    <!-- Hidden with no key (popup.js renderKey): the four govern renders, and
+         with Connect shown the popup stays under Chrome's 600 px. -->
+    <section class="card fields" id="fieldsCard">
+      <label>Concurrency
+        <select id="concurrency">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </label>
+      <label>Session cap
+        <input type="number" id="sessionCap" min="1" max="100000" step="1">
+      </label>
+      <label>View
+        <select id="view">
+          <option value="hero">Hero</option>
+          <option value="front">Front</option>
+          <option value="back">Back</option>
+        </select>
+      </label>
+      <label title="Compare tiles rendered at once, beside the grid's">Compare
+        <select id="compareConcurrency">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card live">
+      <div class="section-head">
+        <h2>Live</h2>
+        <span id="state" class="state">Idle.</span>
+      </div>
+      <dl class="stats">
+        <div><dt>Queued</dt><dd id="sQueued">0</dd></div>
+        <div><dt>Rendering</dt><dd id="sRendering">0</dd></div>
+        <div><dt>Done</dt><dd id="sDone">0</dd></div>
+        <div><dt>Cache</dt><dd id="sCache">0</dd></div>
+        <div><dt>Failed</dt><dd id="sFailed">0</dd></div>
+      </dl>
+      <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="sessionFill"></div></div>
+      <p id="session" class="muted">Session: 0 of 300 network renders</p>
+      <p id="timing" class="muted"></p>
+      <small id="compareLive" class="note"></small>
+      <div class="buttons">
+        <button id="resume" class="btn accent" hidden>Retry now</button>
+        <button id="clearCache" class="btn ghost">Clear cache</button>
+        <button id="compareStart" class="btn ghost" title="Starts picking listings to compare on the marketplace page in this tab">Compare this page</button>
+      </div>
+      <small id="cacheNote" class="note"></small>
+      <small id="compareNote" class="note"></small>
+    </section>
+
+    <section class="card key">
+      <div class="section-head">
+        <h2>Render key</h2>
+        <span id="keyBadge" class="badge">None</span>
+      </div>
+      <p id="keyNow" class="muted">No key</p>
+      <p id="keyMode" class="muted"></p>
+      <button id="dashLink" class="link" hidden>Open your dashboard</button>
+      <div class="keyrow">
+        <input type="password" id="keyInput" placeholder="Paste your secret key (cs2sk_)" autocomplete="off" spellcheck="false" aria-label="Render key">
+        <button id="keySave" class="btn accent">Save</button>
+      </div>
+      <button id="keyRemove" class="link" hidden>Remove the pasted key</button>
+      <p id="keyWarn" class="warn" hidden></p>
+      <p id="keyPlans" class="muted">Inspekt Lens takes your account's secret key. Every plan and trial has one; a free account does not. A Lens plan's key works only in this extension.</p>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

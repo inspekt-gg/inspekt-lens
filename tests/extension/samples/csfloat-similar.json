@@ -1,0 +1,203 @@
+{
+ "_note": "GET https://csfloat.com/api/v1/listings/<id>/similar, a bare array of 10 listings; 3 kept; seller redacted; listing, bid, asset and screenshot ids invented",
+ "data": [
+  {
+   "id": "9000000000000000121",
+   "created_at": "2026-09-23T20:31:01.530192Z",
+   "type": "buy_now",
+   "price": 410654,
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 409931,
+    "float_factor": 1.01001,
+    "predicted_price": 414036,
+    "quantity": 99,
+    "last_updated": "2026-10-02T14:37:54.440956Z",
+    "sticker_overpay": {
+     "total_price": 1669,
+     "predicted_price": 352,
+     "lower_sigma": 0.0394589,
+     "lower_half_sigma": 0.134528,
+     "upper_half_sigma": 0.319076,
+     "upper_sigma": 0.406565
+    }
+   },
+   "item": {
+    "asset_id": "50000000130",
+    "def_index": 16,
+    "paint_index": 309,
+    "paint_seed": 807,
+    "float_value": 0.16554014384746552,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afVSKP-EAm6extF7teVgWiT9wh5_5zyAwo6oeSrDawUkCMN0QbEM5BO-wNazMe3qsgHZg4wQyy-t2jQJsHi3nDJ37A",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 7,
+    "quality": 4,
+    "market_hash_name": "M4A4 | Howl (Field-Tested)",
+    "stickers": [
+     {
+      "stickerId": 8544,
+      "slot": 3,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6547z1V3oTxbOnZ7h8DJS4PyRb6thJL6XCmSVw7p3s7U8Sn_kzR8hsWyDwtetdnqXbA8nXpRyQ7Vf5xa8wNK1Kaq8sAOF3lSD",
+      "name": "Sticker | donk (Gold, Champion) | Shanghai 2024",
+      "reference": {
+       "price": 1671,
+       "quantity": 439,
+       "updated_at": "2026-10-01T01:23:19.800194Z"
+      }
+     }
+    ],
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000011",
+    "cs2_screenshot_at": "2026-09-23T20:31:42.573915Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Contraband",
+    "type_name": "Skin",
+    "item_name": "M4A4 | Howl",
+    "wear_name": "Field-Tested",
+    "description": "It has been custom painted with the imag...",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001082E9EDA1BA01181020B5022807300438DB86A6F10340A706620A080310E0421D00000000C33CDA04",
+    "gs_sig": "0000000000000000000b"
+   },
+   "is_seller": false,
+   "min_offer_price": 400388,
+   "max_offer_discount": 250,
+   "is_watchlisted": false,
+   "watchers": 2
+  },
+  {
+   "id": "9000000000000000122",
+   "created_at": "2026-09-22T01:34:47.295734Z",
+   "type": "buy_now",
+   "price": 412999,
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": false
+   },
+   "reference": {
+    "base_price": 409931,
+    "float_factor": 1.01012,
+    "predicted_price": 414079,
+    "quantity": 99,
+    "last_updated": "2026-10-02T19:43:47.632205Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000131",
+    "def_index": 16,
+    "paint_index": 309,
+    "paint_seed": 835,
+    "float_value": 0.16700966656208038,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afVSKP-EAm6extF7teVgWiT9wh5_5zyAwo6oeSrDawUkCMN0QbEM5BO-wNazMe3qsgHZg4wQyy-t2jQJsHi3nDJ37A",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 7,
+    "quality": 4,
+    "market_hash_name": "M4A4 | Howl (Field-Tested)",
+    "tradable": 0,
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001083E9EDA1BA01181020B50228073004389589ACF10340C306FC8A5628",
+    "cs2_screenshot_id": "8000000000000000012",
+    "cs2_screenshot_at": "2026-09-22T01:34:58.660403Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Contraband",
+    "type_name": "Skin",
+    "item_name": "M4A4 | Howl",
+    "wear_name": "Field-Tested",
+    "description": "It has been custom painted with the imag...",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001083E9EDA1BA01181020B50228073004389589ACF10340C306FC8A5628",
+    "gs_sig": "0000000000000000000c"
+   },
+   "is_seller": false,
+   "is_watchlisted": false,
+   "watchers": 6
+  },
+  {
+   "id": "9000000000000000123",
+   "created_at": "2026-09-25T02:37:04.135396Z",
+   "type": "buy_now",
+   "price": 419965,
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": false
+   },
+   "reference": {
+    "base_price": 409931,
+    "float_factor": 1.02158,
+    "predicted_price": 418776,
+    "quantity": 99,
+    "last_updated": "2026-10-02T14:43:19.280518Z",
+    "sticker_overpay": {
+     "total_price": 101070,
+     "predicted_price": 12417,
+     "lower_sigma": 0.0383942,
+     "lower_half_sigma": 0.0778419,
+     "upper_half_sigma": 0.171815,
+     "upper_sigma": 0.23996
+    }
+   },
+   "item": {
+    "asset_id": "50000000132",
+    "def_index": 16,
+    "paint_index": 309,
+    "paint_seed": 815,
+    "float_value": 0.16394634544849396,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afVSKP-EAm6extF7teVgWiT9wh5_5zyAwo6oeSrDawUkCMN0QbEM5BO-wNazMe3qsgHZg4wQyy-t2jQJsHi3nDJ37A",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 7,
+    "quality": 4,
+    "market_hash_name": "M4A4 | Howl (Field-Tested)",
+    "stickers": [
+     {
+      "stickerId": 2162,
+      "slot": 0,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMGzNHCY8gQlpdC7-VDgfgXojs_4wiVU4_bga6JsePLKXTTBmL8ktecxGX_hxkwk5mnQnNr6eXyfP1MoC8dzQO4M4w74zIOwFrL-OA",
+      "name": "Sticker | Xyp9x (Gold) | Krakow 2017",
+      "reference": {
+       "price": 26500,
+       "quantity": 4,
+       "updated_at": "2026-10-01T07:31:34.030434Z"
+      }
+     },
+     {
+      "stickerId": 3217,
+      "slot": 3,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7-VDgfgn-kI_i8SNY5M2pZ6hpbqOXXTKWl-8v4eBtGi_ikx91tT6AmY2rIy6QagRzXJcjTOAOsBTpx4f5d7S1gKHvgR4",
+      "name": "Sticker | tonyblack (Gold) | London 2018",
+      "reference": {
+       "price": 74571,
+       "quantity": 3,
+       "updated_at": "2026-10-01T02:24:50.636079Z"
+      }
+     }
+    ],
+    "tradable": 0,
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001084E9EDA1BA01181020B50228073004388DC39FF10340AF06620A080010F2101D00000000620A08031091191D000000004C1378D0",
+    "cs2_screenshot_id": "8000000000000000013",
+    "cs2_screenshot_at": "2026-09-25T02:37:18.295888Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Contraband",
+    "type_name": "Skin",
+    "item_name": "M4A4 | Howl",
+    "wear_name": "Field-Tested",
+    "description": "It has been custom painted with the imag...",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001084E9EDA1BA01181020B50228073004388DC39FF10340AF06620A080010F2101D00000000620A08031091191D000000004C1378D0",
+    "gs_sig": "0000000000000000000d"
+   },
+   "is_seller": false,
+   "min_offer_price": 390064,
+   "max_offer_discount": 712,
+   "is_watchlisted": false,
+   "watchers": 3
+  }
+ ]
+}

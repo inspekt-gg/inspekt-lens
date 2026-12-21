@@ -1,0 +1,205 @@
+{
+ "_note": "GET https://tradeit.gg/api/v2/inventory/data?gameId=730&sortType=Popularity&showTradeLock=1&offset=0&context=store&fresh=true&groupId=35154&limit=500&isForStore=1 (fired when a group is opened or unstacked); 3 of 100 per-asset rows for AK-47 | Redline (FT): with stickers, with a charm, plain; bot steam ids removed; asset ids invented",
+ "items": [
+  {
+   "assetId": "50000000137",
+   "classId": "7993036958",
+   "steamId": "(bot steam id removed)",
+   "price": 4802,
+   "priceForTrade": 4802,
+   "sitePrice": 4802,
+   "storePrice": 2701,
+   "stablePrice": 2641,
+   "botIndex": 114,
+   "floatValue": 0.34067416191101074,
+   "paintIndex": 282,
+   "isVanilla": false,
+   "patternIndex": 745,
+   "defIndex": 7,
+   "stickerSlots": [
+    {
+     "id": 2389,
+     "slot": 0
+    },
+    {
+     "id": 5942,
+     "slot": 1
+    }
+   ],
+   "metaMappings": {
+    "rarity": 1,
+    "collection": 60,
+    "type": 11
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSI_-RHGavzOtyufRkASq2lkxx4W-HnNyqJC3FZwYoC5p0Q7FfthW6wdWxPu-371Pdit5HnyXgznQeHYY5wyA/256fx256f",
+   "name": "AK-47 | Redline (Field-Tested)",
+   "colors": [
+    "#ED1B24",
+    "#000"
+   ],
+   "urlSlug": "ak-47-redline",
+   "score": 17,
+   "wantedStock": 759,
+   "currentStock": 202,
+   "steamTags": [
+    "Rifle",
+    "AK-47",
+    "The Phoenix Collection",
+    "Normal",
+    "Classified",
+    "Field-Tested"
+   ],
+   "stickers": [
+    {
+     "link": "stickers/illuminate_capsule_01/cheongsam_2.3e909e3b3780b542acf18c3170a13d4e479eb475.png",
+     "name": "Cheongsam",
+     "price": 161,
+     "skinImgName": "Sticker | Cheongsam"
+    },
+    {
+     "link": "stickers/csgo10/kawaii_t_holo.19120ede873a9684676597233e4d60b32b0430bb.png",
+     "name": "Kawaii T (Holo)",
+     "price": 845,
+     "skinImgName": "Sticker | Kawaii T (Holo)"
+    }
+   ],
+   "createdAt": "2026-09-23T20:37:12.494Z",
+   "tradedAt": "2026-09-23T20:37:12.494Z",
+   "groupId": 35154,
+   "onlyStore": false,
+   "storeBasePrice": 3502,
+   "minFloat": 0.1,
+   "maxFloat": 0.7,
+   "insl": "CFDF4626226E75CED7C8EF55CDE7CAFFCBF71716763ACC8F26CAADCAC7CFDF1ADDADCAC7CEDF79E1A74C4F4F4FC3BFC75771CCF7",
+   "invl": "(bot steam id removed)"
+  },
+  {
+   "assetId": "50000000138",
+   "classId": "7993036958",
+   "steamId": "(bot steam id removed)",
+   "price": 4802,
+   "priceForTrade": 4802,
+   "sitePrice": 4802,
+   "storePrice": 2701,
+   "stablePrice": 2641,
+   "botIndex": 287,
+   "floatValue": 0.3611145615577698,
+   "paintIndex": 282,
+   "isVanilla": false,
+   "patternIndex": 181,
+   "defIndex": 7,
+   "stickerSlots": [
+    {
+     "id": 5954,
+     "slot": 1
+    },
+    {
+     "id": 4973,
+     "slot": 2
+    }
+   ],
+   "metaMappings": {
+    "rarity": 1,
+    "collection": 60,
+    "type": 11
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSI_-RHGavzOtyufRkASq2lkxx4W-HnNyqJC3FZwYoC5p0Q7FfthW6wdWxPu-371Pdit5HnyXgznQeHYY5wyA/256fx256f",
+   "name": "AK-47 | Redline (Field-Tested)",
+   "colors": [
+    "#ED1B24",
+    "#000"
+   ],
+   "urlSlug": "ak-47-redline",
+   "score": 17,
+   "wantedStock": 759,
+   "currentStock": 202,
+   "steamTags": [
+    "Rifle",
+    "AK-47",
+    "The Phoenix Collection",
+    "Normal",
+    "Classified",
+    "Field-Tested"
+   ],
+   "stickers": [
+    {
+     "link": "stickers/csgo10/wildfire_genie_foil.dcff647103cf246c98585bf5f69cac47325bd16d.png",
+     "name": "Romanov's Fire (Foil)",
+     "price": 92,
+     "skinImgName": "Sticker | Romanov's Fire (Foil)"
+    },
+    {
+     "link": "stickers/stockh2021/liq_gold.a0eb72c74b7438c717e77aab82ae67d87b15c187.png",
+     "name": "Team Liquid (Gold) | Stockholm 2021",
+     "price": 985,
+     "skinImgName": "Sticker | Team Liquid (Gold) | Stockholm 2021"
+    }
+   ],
+   "charms": [
+    {
+     "link": "keychains/weapon_1/kc_wpn_ak_base.b50738546347e246362257f95131adc972d598c1.png",
+     "name": "Baby's AK",
+     "price": 24
+    }
+   ],
+   "createdAt": "2026-09-23T20:37:16.256Z",
+   "tradedAt": "2026-09-23T20:37:16.256Z",
+   "groupId": 35154,
+   "onlyStore": false,
+   "storeBasePrice": 3502,
+   "minFloat": 0.1,
+   "maxFloat": 0.7,
+   "insl": "DBCB5132367A61DAC3DCFB41D9F3DEEBDFE35913382ED89B6EDAB9DED3DACB19F5B9DED3D9CB36FDB3585B5B5BD7ABD379DACCD3DBCBCAE6B201EA9A9E633706E596CED6B09B8B4C10DE32AAD8FB",
+   "invl": "(bot steam id removed)"
+  },
+  {
+   "assetId": "50000000139",
+   "classId": "7993036958",
+   "steamId": "(bot steam id removed)",
+   "price": 4802,
+   "priceForTrade": 4802,
+   "sitePrice": 4802,
+   "storePrice": 2701,
+   "stablePrice": 2641,
+   "botIndex": 262,
+   "floatValue": 0.37206751108169556,
+   "paintIndex": 282,
+   "isVanilla": false,
+   "patternIndex": 552,
+   "defIndex": 7,
+   "metaMappings": {
+    "rarity": 1,
+    "collection": 60,
+    "type": 11
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSI_-RHGavzOtyufRkASq2lkxx4W-HnNyqJC3FZwYoC5p0Q7FfthW6wdWxPu-371Pdit5HnyXgznQeHYY5wyA/256fx256f",
+   "name": "AK-47 | Redline (Field-Tested)",
+   "colors": [
+    "#ED1B24",
+    "#000"
+   ],
+   "urlSlug": "ak-47-redline",
+   "score": 17,
+   "wantedStock": 759,
+   "currentStock": 202,
+   "steamTags": [
+    "Rifle",
+    "AK-47",
+    "The Phoenix Collection",
+    "Normal",
+    "Classified",
+    "Field-Tested"
+   ],
+   "createdAt": "2026-09-23T20:37:15.690Z",
+   "tradedAt": "2026-09-23T20:37:15.690Z",
+   "groupId": 35154,
+   "onlyStore": false,
+   "storeBasePrice": 3502,
+   "minFloat": 0.1,
+   "maxFloat": 0.7,
+   "insl": "7868F39195D9C279607F58E27A507D487C40DA87818D7B38D07C10FBF8F8F874087CC5EAE838",
+   "invl": "(bot steam id removed)"
+  }
+ ],
+ "counts": {}
+}

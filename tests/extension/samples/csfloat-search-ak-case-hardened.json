@@ -1,0 +1,625 @@
+{
+ "_note": "GET https://csfloat.com/api/v1/listings?sort_by=highest_price&def_index=7&paint_index=44&limit=20 (9 October 2026); the first 12 of 20 rows, which are the first 12 cards of the page. Seller, owner Steam ids, pictures, screenshots and reference prices removed; listing ids, asset ids and d_param values invented. Rows 6, 8, 9, 10 and 11 carry d_param and an unmasked inspect_link (S<owner>A<asset>D<d>), where the others carry the hex form.",
+ "data": [
+  {
+   "id": "9000000000000000001",
+   "type": "buy_now",
+   "price": 10000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 971,
+    "float_value": 0.0549037866294384,
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Factory New)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Factory New",
+    "blue_gem": {
+     "backside_blue": 9.55,
+     "playside_blue": 2.62
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F6E8EDA1BA011807202C2805300438CBC583EB0340CB07E1EE6BC0"
+   }
+  },
+  {
+   "id": "9000000000000000002",
+   "type": "buy_now",
+   "price": 10000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 796,
+    "float_value": 0.18876755237579346,
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Field-Tested)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Field-Tested",
+    "blue_gem": {
+     "backside_blue": 11.81,
+     "playside_blue": 11.76
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F7E8EDA1BA011807202C2805300438C89885F203409C066209080310251D000000003D1D13AA",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F7E8EDA1BA011807202C2805300438C89885F203409C066209080310251D000000003D1D13AA",
+    "stickers": [
+     {
+      "stickerId": 37,
+      "slot": 3,
+      "name": "Sticker | Crown (Foil)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000003",
+   "type": "buy_now",
+   "price": 10000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 782,
+    "float_value": 0.16679415106773376,
+    "is_stattrak": true,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 9,
+    "market_hash_name": "StatTrak™ AK-47 | Case Hardened (Field-Tested)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Field-Tested",
+    "blue_gem": {
+     "backside_blue": 32.04,
+     "playside_blue": 42.85
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F8E8EDA1BA011807202C28053009389698ABF103408E06480050B90A620A080010CA011D00000000620A080110CA011D00000000620A080210CA011D00000000620A080310C8111D0000000060DB6ACC",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F8E8EDA1BA011807202C28053009389698ABF103408E06480050B90A620A080010CA011D00000000620A080110CA011D00000000620A080210CA011D00000000620A080310C8111D0000000060DB6ACC",
+    "stickers": [
+     {
+      "stickerId": 202,
+      "slot": 0,
+      "name": "Sticker | Cloud9 (Holo) | DreamHack 2014"
+     },
+     {
+      "stickerId": 202,
+      "slot": 1,
+      "name": "Sticker | Cloud9 (Holo) | DreamHack 2014"
+     },
+     {
+      "stickerId": 202,
+      "slot": 2,
+      "name": "Sticker | Cloud9 (Holo) | DreamHack 2014"
+     },
+     {
+      "stickerId": 2248,
+      "slot": 3,
+      "name": "Sticker | Magisk (Foil) | Krakow 2017"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000004",
+   "type": "buy_now",
+   "price": 10000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 13,
+    "float_value": 0.014277133159339428,
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Factory New)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Factory New",
+    "blue_gem": {
+     "backside_blue": 15.08,
+     "playside_blue": 56.75
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F9E8EDA1BA011807202C2805300438A3D5A7E303400D6214080010DC071D000000003D48FA07BE45A00722BC6214080310DC071D000000003D7AE1133E4580BC2DBB621408021085241D000000003D1AEE243E458097C73C6219080210A7511D000000002D000040403D20BF54BC45B8013C3EA2011B080010251D000000003DBD8D1D41453028143F4DDFAD8940608B05D99A78BF",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F9E8EDA1BA011807202C2805300438A3D5A7E303400D6214080010DC071D000000003D48FA07BE45A00722BC6214080310DC071D000000003D7AE1133E4580BC2DBB621408021085241D000000003D1AEE243E458097C73C6219080210A7511D000000002D000040403D20BF54BC45B8013C3EA2011B080010251D000000003DBD8D1D41453028143F4DDFAD8940608B05D99A78BF",
+    "low_rank": 722,
+    "stickers": [
+     {
+      "stickerId": 988,
+      "slot": 0,
+      "offset_x": -0.13279068,
+      "offset_y": -0.009889513,
+      "name": "Sticker | Move It (Foil)"
+     },
+     {
+      "stickerId": 988,
+      "slot": 3,
+      "offset_x": 0.14441481,
+      "offset_y": -0.002651006,
+      "name": "Sticker | Move It (Foil)"
+     },
+     {
+      "stickerId": 4613,
+      "slot": 2,
+      "offset_x": 0.16106454,
+      "offset_y": 0.024364233,
+      "name": "Sticker | Health (Gold)"
+     },
+     {
+      "stickerId": 10407,
+      "slot": 2,
+      "offset_x": -0.012985021,
+      "offset_y": 0.1836003,
+      "rotation": 3,
+      "name": "Sticker | Team Spirit (Holo) | Cologne 2026"
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 37,
+      "slot": 0,
+      "offset_x": 9.847104,
+      "offset_y": 0.5787382,
+      "offset_z": 4.3024745,
+      "wrapped_sticker": 651,
+      "name": "Sticker Slab | Luminosity Gaming (Foil) | Cologne 2015"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000005",
+   "type": "buy_now",
+   "price": 10000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 661,
+    "float_value": 0.4269963204860687,
+    "is_stattrak": true,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 9,
+    "market_hash_name": "StatTrak™ AK-47 | Case Hardened (Well-Worn)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Well-Worn",
+    "blue_gem": {
+     "backside_blue": 7.46,
+     "playside_blue": 76.13
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FAE8EDA1BA011807202C2805300938C3BEEAF603409505480050B90A62090803104C1D000000006219080010AF2E1DA4703D3F2D0000A8C13DC0ACF9BD45102FA53DA2011C0800101D1D000000003D1D9CC641451081463E4D9DECD93F50FD8404BF172500",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FAE8EDA1BA011807202C2805300938C3BEEAF603409505480050B90A62090803104C1D000000006219080010AF2E1DA4703D3F2D0000A8C13DC0ACF9BD45102FA53DA2011C0800101D1D000000003D1D9CC641451081463E4D9DECD93F50FD8404BF172500",
+    "stickers": [
+     {
+      "stickerId": 76,
+      "slot": 3,
+      "name": "Sticker | Titan (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 5935,
+      "slot": 0,
+      "wear": 0.74,
+      "offset_x": -0.121911526,
+      "offset_y": 0.08065617,
+      "rotation": -21,
+      "name": "Sticker | Blue Gem (Glitter)"
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 29,
+      "slot": 0,
+      "offset_x": 24.826227,
+      "offset_y": 0.19385171,
+      "offset_z": 1.7025334,
+      "pattern": 66173,
+      "name": "Charm | Semi-Precious"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000006",
+   "type": "buy_now",
+   "price": 10000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 978,
+    "float_value": 0.9996078014373779,
+    "d_param": "7000000000000000001",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Battle-Scarred)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Battle-Scarred",
+    "blue_gem": {
+     "backside_blue": 22.52,
+     "playside_blue": 52.1
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20S76561190000000000A50000000123D7000000000000000001",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FBE8EDA1BA011807202C2805300438CCCCFFFB0340D20762090800104C1D00000000620A0801109C081D000000006209080210461D00000000620A080310A5291D00000000D3E8D03E",
+    "high_rank": 7,
+    "stickers": [
+     {
+      "stickerId": 76,
+      "slot": 0,
+      "name": "Sticker | Titan (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 1052,
+      "slot": 1,
+      "name": "Sticker | FaZe Clan (Holo) | MLG Columbus 2016"
+     },
+     {
+      "stickerId": 70,
+      "slot": 2,
+      "name": "Sticker | Natus Vincere (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 5285,
+      "slot": 3,
+      "name": "Sticker | Cloud9 (Holo) | Antwerp 2022"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000007",
+   "type": "buy_now",
+   "price": 9999900,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 756,
+    "float_value": 0.2722097933292389,
+    "is_stattrak": false,
+    "is_souvenir": true,
+    "rarity": 5,
+    "quality": 12,
+    "market_hash_name": "Souvenir AK-47 | Case Hardened (Field-Tested)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Field-Tested",
+    "blue_gem": {
+     "backside_blue": 19.34,
+     "playside_blue": 4.86
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FCE8EDA1BA011807202C2805300C3895BEADF40340F405620A080010AD561D00000000620A080110E8511D00000000620A080210C8511D00000000620A080310D13D1D00000000A2011C080010071D000000003D7A9D094145F591393F4D8FC3084050CBA002BEFF3318",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FCE8EDA1BA011807202C2805300C3895BEADF40340F405620A080010AD561D00000000620A080110E8511D00000000620A080210C8511D00000000620A080310D13D1D00000000A2011C080010071D000000003D7A9D094145F591393F4D8FC3084050CBA002BEFF3318",
+    "low_rank": 163,
+    "high_rank": 48,
+    "stickers": [
+     {
+      "stickerId": 11053,
+      "slot": 0,
+      "name": "Sticker | Zero (Gold)  | Cologne 2026"
+     },
+     {
+      "stickerId": 10472,
+      "slot": 1,
+      "name": "Sticker | TYLOO (Gold) | Cologne 2026"
+     },
+     {
+      "stickerId": 10440,
+      "slot": 2,
+      "name": "Sticker | B8 (Gold) | Cologne 2026"
+     },
+     {
+      "stickerId": 7889,
+      "slot": 3,
+      "name": "Sticker | Mirage (Gold)"
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 7,
+      "slot": 0,
+      "offset_x": 8.600946,
+      "offset_y": 0.7248834,
+      "offset_z": 2.136936,
+      "pattern": 36939,
+      "name": "Charm | Hot Howl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000008",
+   "type": "buy_now",
+   "price": 7999999,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 969,
+    "float_value": 0.2772553861141205,
+    "d_param": "7000000000000000002",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Field-Tested)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Field-Tested",
+    "blue_gem": {
+     "backside_blue": 7.73,
+     "playside_blue": 51.85
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20S76561190000000000A50000000125D7000000000000000002",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FDE8EDA1BA011807202C2805300438EBE8B7F40340C90762090800104B1D00000000621908031096241D000000002D000064C23D2DF5D23D45DCA7513E620A080310B0251D00000000A2011B080010251D000000003D84BE014145A6863F3F4D8735354060D906F4FE07E5",
+    "stickers": [
+     {
+      "stickerId": 75,
+      "slot": 0,
+      "name": "Sticker | Titan | Katowice 2014"
+     },
+     {
+      "stickerId": 4630,
+      "slot": 3,
+      "offset_x": 0.1030067,
+      "offset_y": 0.2047419,
+      "rotation": -57,
+      "name": "Sticker | Emperor (Foil)"
+     },
+     {
+      "stickerId": 4784,
+      "slot": 3,
+      "name": "Sticker | Gen.G (Gold) | 2020 RMR"
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 37,
+      "slot": 0,
+      "offset_x": 8.109013,
+      "offset_y": 0.7481483,
+      "offset_z": 2.831392,
+      "wrapped_sticker": 857,
+      "name": "Sticker Slab | ScreaM | Cluj-Napoca 2015"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000009",
+   "type": "buy_now",
+   "price": 6800000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 661,
+    "float_value": 0.24429602921009064,
+    "d_param": "7000000000000000003",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Field-Tested)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Field-Tested",
+    "blue_gem": {
+     "backside_blue": 7.46,
+     "playside_blue": 76.13
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20S76561190000000000A50000000126D7000000000000000003",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FEE8EDA1BA011807202C2805300438BDD1E8F30340950562090802104C1D000000006209080310251D00000000C45135EA",
+    "stickers": [
+     {
+      "stickerId": 76,
+      "slot": 2,
+      "name": "Sticker | Titan (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 37,
+      "slot": 3,
+      "name": "Sticker | Crown (Foil)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000010",
+   "type": "buy_now",
+   "price": 5052070,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 387,
+    "float_value": 0.14656856656074524,
+    "d_param": "7000000000000000004",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Minimal Wear)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Minimal Wear",
+    "blue_gem": {
+     "backside_blue": 2.14,
+     "playside_blue": 71.16
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20S76561190000000000A50000000127D7000000000000000004",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010FFE8EDA1BA011807202C280530043892ACD8F00340830362090802104C1D00000000620A0803109C081D00000000A2011C080010121D000000003DADBC074145F391393F4DBD920B4050958D06AC69ADCB",
+    "stickers": [
+     {
+      "stickerId": 76,
+      "slot": 2,
+      "name": "Sticker | Titan (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 1052,
+      "slot": 3,
+      "name": "Sticker | FaZe Clan (Holo) | MLG Columbus 2016"
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 18,
+      "slot": 0,
+      "offset_x": 8.483563,
+      "offset_y": 0.72488326,
+      "offset_z": 2.1808312,
+      "pattern": 99989,
+      "name": "Charm | Die-cast AK"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000011",
+   "type": "buy_now",
+   "price": 5000000,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 679,
+    "float_value": 0.027044150978326797,
+    "d_param": "7000000000000000005",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Factory New)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Factory New",
+    "blue_gem": {
+     "backside_blue": 10.3,
+     "playside_blue": 2.14
+    },
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20S76561190000000000A50000000128D7000000000000000005",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001080E9EDA1BA011807202C2805300438B297F6E60340A70562090800104C1D000000006209080110501D0000000062090802103E1D0000000062090803104E1D0000000035EDDEF5",
+    "stickers": [
+     {
+      "stickerId": 76,
+      "slot": 0,
+      "name": "Sticker | Titan (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 80,
+      "slot": 1,
+      "name": "Sticker | Vox Eminor (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 62,
+      "slot": 2,
+      "name": "Sticker | Team LDLC.com (Holo) | Katowice 2014"
+     },
+     {
+      "stickerId": 78,
+      "slot": 3,
+      "name": "Sticker | Virtus.Pro (Holo) | Katowice 2014"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9000000000000000012",
+   "type": "buy_now",
+   "price": 4999995,
+   "state": "listed",
+   "seller": {
+    "redacted": true
+   },
+   "item": {
+    "def_index": 7,
+    "paint_index": 44,
+    "paint_seed": 661,
+    "float_value": 0.1458444595336914,
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 5,
+    "quality": 4,
+    "market_hash_name": "AK-47 | Case Hardened (Minimal Wear)",
+    "tradable": 0,
+    "is_commodity": false,
+    "type": "skin",
+    "item_name": "AK-47 | Case Hardened",
+    "wear_name": "Minimal Wear",
+    "blue_gem": {
+     "backside_blue": 7.46,
+     "playside_blue": 76.13
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20001081E9EDA1BA011807202C2805300438C0B0D5F003409505C64D0BF7"
+   }
+  }
+ ]
+}

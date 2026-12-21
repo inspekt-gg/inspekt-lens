@@ -1,0 +1,372 @@
+{
+ "_note": "GET https://csfloat.com/api/v1/listings?limit=40&min_ref_qty=20 (logged out, first page only); 3 of 40 rows; seller and bidder fields redacted; listing, bid, asset and screenshot ids invented",
+ "data": [
+  {
+   "id": "9000000000000000117",
+   "created_at": "2026-09-30T20:44:01.537699Z",
+   "type": "auction",
+   "price": 486888,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 1028706,
+    "float_factor": 1.02259,
+    "predicted_price": 1051945,
+    "quantity": 41,
+    "last_updated": "2026-10-02T14:44:49.983714Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000116",
+    "def_index": 515,
+    "paint_index": 415,
+    "paint_seed": 328,
+    "float_value": 0.01531018503010273,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Z-ua6bbZrLOmsD2qv0_t0qd5kTjuxmRguqTiBpYPwJiPTcAcnCsF0FLFcsRHtwNy0Neji41aKiNhAzyqsjyxK7X5o4u8GB_UmrPDJz1aWz8iftUI",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
+    "low_rank": 426,
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000009",
+    "cs2_screenshot_at": "2026-09-22T09:02:02.209718Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ Butterfly Knife | Doppler",
+    "wear_name": "Factory New",
+    "phase": "Ruby",
+    "description": "It has been painted with black and silve...",
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F4E8EDA1BA01188304209F03280630033892AFEBE30340C8022C97CCD4",
+    "gs_sig": "00000000000000000009"
+   },
+   "is_seller": false,
+   "min_offer_price": 462544,
+   "max_offer_discount": 500,
+   "is_watchlisted": false,
+   "watchers": 182,
+   "auction_details": {
+    "reserve_price": 113,
+    "top_bid": {
+     "id": "9000000000000000118",
+     "created_at": "2026-10-02T14:04:52.632228Z",
+     "price": 486888,
+     "contract_id": "9000000000000000117",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-03T20:44:01.536596Z",
+    "min_next_bid": 491888
+   }
+  },
+  {
+   "id": "9000000000000000119",
+   "created_at": "2026-09-21T08:09:21.623008Z",
+   "type": "auction",
+   "price": 159446,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 409931,
+    "float_factor": 0.998117,
+    "predicted_price": 409159,
+    "quantity": 99,
+    "last_updated": "2026-10-02T20:18:19.260258Z",
+    "sticker_overpay": {
+     "total_price": 130987,
+     "predicted_price": 14808,
+     "lower_sigma": 0.0267576,
+     "lower_half_sigma": 0.0671107,
+     "upper_half_sigma": 0.177634,
+     "upper_sigma": 0.258787
+    }
+   },
+   "item": {
+    "asset_id": "50000000117",
+    "def_index": 16,
+    "paint_index": 309,
+    "paint_seed": 655,
+    "float_value": 0.17084172368049622,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afVSKP-EAm6extF7teVgWiT9wh5_5zyAwo6oeSrDawUkCMN0QbEM5BO-wNazMe3qsgHZg4wQyy-t2jQJsHi3nDJ37A",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 7,
+    "quality": 4,
+    "market_hash_name": "M4A4 | Howl (Field-Tested)",
+    "stickers": [
+     {
+      "stickerId": 103,
+      "slot": 0,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOHaC619h7delpVHoVhH4kJHf-SNM4bz9bKY_dPWQWDCUkLxy57g_H3DgkB5w42uAzIv4I3meOAQlApdwFO5YrFDmxUNp_lL7",
+      "name": "Sticker | Howling Dawn",
+      "reference": {
+       "price": 129800,
+       "quantity": 10,
+       "updated_at": "2026-10-01T07:30:45.253222Z"
+      }
+     },
+     {
+      "stickerId": 5952,
+      "slot": 6,
+      "offset_x": 0.22421272,
+      "offset_y": -0.044439107,
+      "rotation": 6,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmyMnTGtRlm_Ijj7lbwTyL3kZ_ssyNduPP2OPA4c_TDXWbClex0sedvGHDgkUQltm6GnN2rJC6QOlciAsFuBbld5Ajszvo",
+      "name": "Sticker | Showdown (Foil)",
+      "reference": {
+       "price": 385,
+       "quantity": 312,
+       "updated_at": "2026-10-01T04:26:27.751777Z"
+      }
+     },
+     {
+      "stickerId": 7916,
+      "slot": 6,
+      "wear": 0.98,
+      "offset_x": 0.00272578,
+      "offset_y": 0.0178926,
+      "rotation": 130.5,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOHaC619h7cjn_lDkShjjoZXy_CRPoPqhZKtSNP-dCXKVj78n6LE7HS3mwEkmsTmDztz8eXqUaAd2DZB4RbQPukW4m9PuN-7j5lHAy9USB3QWRGQ",
+      "name": "Sticker | Taste Buddy (Holo)",
+      "reference": {
+       "price": 274,
+       "quantity": 1777,
+       "updated_at": "2026-10-01T06:27:39.207567Z"
+      }
+     },
+     {
+      "stickerId": 7916,
+      "slot": 3,
+      "wear": 0.98,
+      "offset_x": -0.35135388,
+      "offset_y": 0.07999626,
+      "rotation": 151.5,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOHaC619h7cjn_lDkShjjoZXy_CRPoPqhZKtSNP-dCXKVj78n6LE7HS3mwEkmsTmDztz8eXqUaAd2DZB4RbQPukW4m9PuN-7j5lHAy9USB3QWRGQ",
+      "name": "Sticker | Taste Buddy (Holo)",
+      "reference": {
+       "price": 274,
+       "quantity": 1777,
+       "updated_at": "2026-10-01T06:27:39.207567Z"
+      }
+     },
+     {
+      "stickerId": 7916,
+      "slot": 6,
+      "wear": 0.98,
+      "offset_x": -0.026645795,
+      "offset_y": 0.07497874,
+      "rotation": 171,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOHaC619h7cjn_lDkShjjoZXy_CRPoPqhZKtSNP-dCXKVj78n6LE7HS3mwEkmsTmDztz8eXqUaAd2DZB4RbQPukW4m9PuN-7j5lHAy9USB3QWRGQ",
+      "name": "Sticker | Taste Buddy (Holo)",
+      "reference": {
+       "price": 274,
+       "quantity": 1777,
+       "updated_at": "2026-10-01T06:27:39.207567Z"
+      }
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 37,
+      "slot": 0,
+      "offset_x": 15.956547,
+      "offset_y": 0.42585778,
+      "offset_z": 14.743111,
+      "wrapped_sticker": 103,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOHaC619h7delpVHoVhH4kJHf-SNM4bz9bKY_dPWQWDCUkLxy57g_H3DgkB5w42uAzIv4I3meOAQlApdwFO5YrFDmxUNp_lL7",
+      "name": "Sticker Slab | Howling Dawn",
+      "reference": {
+       "price": 129800,
+       "quantity": 10,
+       "updated_at": "2026-10-01T07:30:45.253222Z"
+      }
+     }
+    ],
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000010",
+    "cs2_screenshot_at": "2026-09-01T13:14:44.305612Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Contraband",
+    "type_name": "Skin",
+    "item_name": "M4A4 | Howl",
+    "wear_name": "Field-Tested",
+    "description": "It has been custom painted with the imag...",
+    "badges": [
+     "rare_sticker"
+    ],
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F5E8EDA1BA01181020B5022807300438A2E2BBF103408F056209080010671D000000006219080610C02E1D000000002D0000C0403D0598653E45C80536BD6219080610EC3D1D48E17A3F2D008002433D00A3323B458093923C6219080310EC3D1D48E17A3F2D008017433DA8E4B3BE4514D5A33D6219080610EC3D1D48E17A3F2D00002B433D4848DABC45748E993DA2011A080010251D000000003D044E7F4145080ADA3E4DC8E36B41606773ACCE20",
+    "gs_sig": "0000000000000000000a"
+   },
+   "is_seller": false,
+   "min_offer_price": 146691,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 609,
+   "auction_details": {
+    "reserve_price": 114,
+    "top_bid": {
+     "id": "9000000000000000120",
+     "created_at": "2026-10-02T04:22:04.216394Z",
+     "price": 159446,
+     "contract_id": "9000000000000000119",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-05T08:09:21.621836Z",
+    "min_next_bid": 161946
+   }
+  },
+  {
+   "id": "9000000000000000101",
+   "created_at": "2026-10-01T13:41:27.140663Z",
+   "type": "auction",
+   "price": 44500,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 75951,
+    "float_factor": 1.00747,
+    "predicted_price": 77367,
+    "keychain_price": 849,
+    "quantity": 91,
+    "last_updated": "2026-10-02T19:39:39.980856Z",
+    "sticker_overpay": {
+     "total_price": 2639996,
+     "predicted_price": 864676,
+     "lower_sigma": 0.247332,
+     "lower_half_sigma": 0.271107,
+     "upper_half_sigma": 0.374559,
+     "upper_sigma": 0.431883
+    }
+   },
+   "item": {
+    "asset_id": "50000000108",
+    "def_index": 7,
+    "paint_index": 524,
+    "paint_seed": 331,
+    "float_value": 0.03787465766072273,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiVI0POlPPNSM-WDC3WTye9kt-RtcCW6khUz_WuGy9_8dHuRbg5xW5IjQ-BYshK9mta0NLmw4lDa2o0Wni_3iy4f6np1o7FVB0pWHHg",
+    "is_stattrak": true,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 9,
+    "market_hash_name": "StatTrak™ AK-47 | Fuel Injector (Factory New)",
+    "stickers": [
+     {
+      "stickerId": 58,
+      "slot": 0,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL5m5rs7yNS_Pe8e5tlL_ycQGWRxbgh4rg-HyyxxUh15z6Hyd6tcirBagB1A5t3Ee8J4BCxldziYeL8p1uJW10TqV0",
+      "name": "Sticker | HellRaisers (Holo) | Katowice 2014",
+      "reference": {
+       "price": 659999,
+       "quantity": 8,
+       "updated_at": "2026-10-01T07:30:45.253222Z"
+      }
+     },
+     {
+      "stickerId": 58,
+      "slot": 1,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL5m5rs7yNS_Pe8e5tlL_ycQGWRxbgh4rg-HyyxxUh15z6Hyd6tcirBagB1A5t3Ee8J4BCxldziYeL8p1uJW10TqV0",
+      "name": "Sticker | HellRaisers (Holo) | Katowice 2014",
+      "reference": {
+       "price": 659999,
+       "quantity": 8,
+       "updated_at": "2026-10-01T07:30:45.253222Z"
+      }
+     },
+     {
+      "stickerId": 58,
+      "slot": 2,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL5m5rs7yNS_Pe8e5tlL_ycQGWRxbgh4rg-HyyxxUh15z6Hyd6tcirBagB1A5t3Ee8J4BCxldziYeL8p1uJW10TqV0",
+      "name": "Sticker | HellRaisers (Holo) | Katowice 2014",
+      "reference": {
+       "price": 659999,
+       "quantity": 8,
+       "updated_at": "2026-10-01T07:30:45.253222Z"
+      }
+     },
+     {
+      "stickerId": 58,
+      "slot": 3,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL5m5rs7yNS_Pe8e5tlL_ycQGWRxbgh4rg-HyyxxUh15z6Hyd6tcirBagB1A5t3Ee8J4BCxldziYeL8p1uJW10TqV0",
+      "name": "Sticker | HellRaisers (Holo) | Katowice 2014",
+      "reference": {
+       "price": 659999,
+       "quantity": 8,
+       "updated_at": "2026-10-01T07:30:45.253222Z"
+      }
+     }
+    ],
+    "keychains": [
+     {
+      "stickerId": 21,
+      "slot": 0,
+      "offset_x": 24.635414,
+      "offset_y": 0.21253774,
+      "offset_z": 1.7878605,
+      "pattern": 64635,
+      "icon_url": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGI6zwki4Uf_a0IW2MHqH6lhKpcj_6WbwURPOnYLr8ytd6s2pZ6hpbqGVXWOWwLoktLFtHnDmwU4l4jnUwt6pInqSO1AiWJp1QuVeu0S4kt35d7S1otZRy58",
+      "name": "Charm | Baby Karat CT",
+      "reference": {
+       "price": 852,
+       "quantity": 511,
+       "updated_at": "2026-10-01T01:22:13.625219Z"
+      }
+     }
+    ],
+    "low_rank": 170,
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000001",
+    "cs2_screenshot_at": "2026-06-30T07:03:02.756998Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "AK-47 | Fuel Injector",
+    "wear_name": "Factory New",
+    "description": "The body of the rifle has been painted b...",
+    "collection": "The Wildfire Collection",
+    "badges": [
+     "rare_sticker"
+    ],
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010ECE8EDA1BA011807208C042806300938F5C4ECE80340CB02480050B90A62090800103A1D0000000062090801103A1D0000000062090802103A1D0000000062090803103A1D00000000A2011C080010151D000000003D5415C541457EA3593E4D9DD8E43F50FBF803C91115F8",
+    "gs_sig": "00000000000000000001"
+   },
+   "is_seller": false,
+   "min_offer_price": 40940,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 182,
+   "auction_details": {
+    "reserve_price": 20000,
+    "top_bid": {
+     "id": "9000000000000000102",
+     "created_at": "2026-10-02T06:52:42.763873Z",
+     "price": 44500,
+     "contract_id": "9000000000000000101",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-08T13:41:27.139626Z",
+    "min_next_bid": 45000
+   }
+  }
+ ],
+ "cursor": "CAEQBxjBxYDWBiD1jYiOgNnTng4o9cTu58cBOM3__f_______wGaYEFA-Jw"
+}

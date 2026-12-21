@@ -1,0 +1,290 @@
+/* extension/popup.css: the toolbar popup in the inspekt.gg look. The tokens
+   are the website's own (web/public/site.css, which mirrors
+   web/src/theme/tokens.css); tests/extension holds them to those files. Dark
+   only, like the site. No webfont: the site's own pages set the system face
+   too, and the brand is the mark and wordmark paths inlined in popup.html. */
+
+:root {
+  --bg-0: #0a0b0e;
+  --bg-1: #0e1014;
+  --bg-2: #131620;
+  --surface-raise: rgba(255, 255, 255, 0.045);
+  --surface-raise-hover: rgba(255, 255, 255, 0.09);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --text-hi: #f3f5f9;
+  --text-mid: #b9bfcb;
+  --text-dim: #8a91a1;
+  --accent: #ff6b2c;
+  --accent-hot: #ff8f55;
+  --accent-press: #e5551a;
+  --accent-dim: rgba(255, 107, 44, 0.14);
+  --accent-ring: rgba(255, 107, 44, 0.45);
+  --on-accent: #140a04;
+  --focus-ring: var(--accent);
+  --danger: #f2766b;
+  --danger-dim: rgba(242, 118, 107, 0.14);
+  --ok: #7fce96;
+  --ok-dim: rgba(127, 206, 150, 0.14);
+  --warn: #e4ae39;
+  --warn-dim: rgba(228, 174, 57, 0.14);
+  --r-1: 3px;
+  --r-2: 4px;
+  --r-3: 6px;
+  --r-pill: 999px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 140ms;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 344px;
+  background: var(--bg-0);
+  color: var(--text-hi);
+  font: 13px/1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent-ring); color: var(--text-hi); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+[hidden] { display: none !important; }
+p { margin: 0 0 4px; }
+
+/* -- the bar ---------------------------------------------------------------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--hairline);
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark { width: 20px; height: 20px; flex: none; }
+.mark-bracket, .mark-item { fill: var(--accent); }
+.mark-lit { fill: var(--accent-hot); }
+.brand-word { height: 13px; width: auto; aspect-ratio: 581 / 100; flex: none; fill: var(--text-hi); }
+.product {
+  padding-left: 8px;
+  border-left: 1px solid var(--hairline-strong);
+  color: var(--text-mid);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 14px;
+}
+/* The Cinematic panel's Beta pill (web/src/cinematic/Panel.module.css .beta):
+   outlined, so it reads as a note on the name and not a button. */
+.tag {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-pill);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+main { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+
+.card {
+  padding: 8px 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-3);
+}
+
+.section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+h2 {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* -- switches --------------------------------------------------------------- */
+.switch-row { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; cursor: pointer; }
+.switch-row + .switch-row { border-top: 1px solid var(--hairline); padding-top: 8px; margin-top: 4px; }
+.switch-row .text { flex: 1; min-width: 0; }
+.switch-row b { display: block; font-weight: 600; font-size: 13px; }
+.switch-row small, .note { display: block; color: var(--text-dim); font-size: 12px; line-height: 1.4; margin-top: 2px; }
+.switch-row:has(input:disabled) { cursor: default; }
+.switch-row:has(input:disabled) .text { opacity: 0.6; }
+
+/* A capsule is the one place the site keeps --r-pill for: a switch's track
+   and its knob (web/src/theme/tokens.css, radii). */
+.switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 30px;
+  height: 18px;
+  margin: 1px 0 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface-raise-hover);
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: var(--text-mid);
+  transition: transform var(--t-fast) var(--ease-out), background var(--t-fast);
+}
+.switch:checked { background: var(--accent); border-color: var(--accent); }
+.switch:checked::after { transform: translateX(12px); background: var(--on-accent); }
+.switch:disabled { cursor: default; opacity: 0.5; }
+
+/* -- where View in 3D opens: a segmented control ------------------------------- */
+.opens { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.opens .label { color: var(--text-dim); font-size: 12px; }
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: var(--bg-0);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-2);
+}
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span {
+  display: block;
+  padding: 3px 10px;
+  border-radius: var(--r-1);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.seg label:hover span { color: var(--text-hi); }
+.seg input:checked + span { background: var(--accent-dim); color: var(--accent); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.seg input:disabled + span { opacity: 0.5; }
+.opens + .note { margin-top: 6px; }
+/* The Compare button's six places: a 3 x 2 grid like the page, a pip in each cell
+   where the button would sit; the chosen cell's pip takes the accent. */
+.seg.grid { display: grid; grid-template-columns: repeat(3, 28px); }
+.seg.grid span { position: relative; height: 16px; padding: 0; }
+.seg.grid i { position: absolute; width: 10px; height: 4px; border-radius: 2px; background: currentColor; }
+.seg.grid label:nth-child(3n + 1) i { left: 3px; }
+.seg.grid label:nth-child(3n + 2) i { left: 9px; }
+.seg.grid label:nth-child(3n) i { right: 3px; }
+.seg.grid label:nth-child(-n + 3) i { top: 3px; }
+.seg.grid label:nth-child(n + 4) i { bottom: 3px; }
+.seg.grid b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.opens .label { white-space: nowrap; }
+/* The chips: checkboxes in the segmented control's look, each on or off. */
+.extras { margin-top: 6px; }
+.note:empty { display: none; }
+
+/* -- fields ----------------------------------------------------------------- */
+.fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fields label { display: flex; flex-direction: column; gap: 4px; color: var(--text-dim); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+
+select, input[type="number"], input[type="password"] {
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-hi);
+  background: var(--surface-raise);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-2);
+  font-variant-numeric: tabular-nums;
+}
+select:hover, input[type="number"]:hover, input[type="password"]:hover { background: var(--surface-raise-hover); }
+select option { background: var(--bg-1); color: var(--text-hi); }
+input::placeholder { color: var(--text-dim); }
+
+/* -- the live numbers ------------------------------------------------------------ */
+.state { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--text-mid); font-size: 12px; text-align: right; }
+.state::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--text-dim); }
+.state.busy::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.state.good::before { background: var(--ok); }
+.state.bad { color: var(--danger); }
+.state.bad::before { background: var(--danger); }
+
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0 0 8px; }
+.stats div {
+  padding: 5px 0 4px;
+  background: var(--surface-raise);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-2);
+  text-align: center;
+}
+.stats dt { color: var(--text-dim); font-size: 9px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+.stats dd { margin: 2px 0 0; font: 600 15px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-hi); }
+.stats dd.zero { color: var(--text-dim); }
+.stats dd.hot { color: var(--accent); }
+.stats dd.bad { color: var(--danger); }
+
+.gauge { height: 3px; margin-bottom: 6px; overflow: hidden; background: var(--hairline); border-radius: var(--r-pill); }
+.gauge-fill { height: 100%; width: 0; background: var(--accent); transition: width 260ms var(--ease-out); }
+.gauge-fill.full { background: var(--danger); }
+
+.muted { color: var(--text-dim); font-size: 12px; }
+#timing:empty, #keyMode:empty { display: none; }
+
+/* -- buttons: the site's .btn-accent and .btn-ghost --------------------------------- */
+.buttons { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--r-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast);
+}
+.btn.accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn.accent:hover { background: var(--accent-hot); border-color: var(--accent-hot); }
+.btn.accent:active { background: var(--accent-press); }
+.btn.ghost { background: var(--surface-raise); color: var(--text-hi); border-color: var(--hairline-strong); }
+.btn.ghost:hover { background: var(--surface-raise-hover); }
+button.link { margin-top: 6px; padding: 0; font: inherit; font-size: 12px; color: var(--accent); background: none; border: 0; cursor: pointer; }
+button.link:hover { color: var(--accent-hot); text-decoration: underline; }
+
+/* -- the key ------------------------------------------------------------------- */
+.badge {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: var(--r-1);
+  color: var(--text-dim);
+  background: var(--surface-raise);
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.badge.ok { color: var(--ok); background: var(--ok-dim); }
+.badge.bad { color: var(--warn); background: var(--warn-dim); }
+#keyNow { color: var(--text-mid); }
+#keyNow code { font: 12px var(--font-mono); color: var(--text-hi); }
+.keyrow { display: flex; gap: 6px; margin-top: 8px; }
+.keyrow input { flex: 1; font-family: var(--font-mono); font-size: 12px; }
+.warn { margin-top: 8px; padding: 6px 8px; color: var(--danger); background: var(--danger-dim); border-radius: var(--r-2); font-size: 12px; }

@@ -1,0 +1,94 @@
+{
+ "data": {
+  "viewItem": {
+   "asset": "50000000135",
+   "color": null,
+   "price": 31.37,
+   "itemtype": "Pistol",
+   "quality": "BS",
+   "popularity": 1492,
+   "ctp": 6,
+   "source": "STEAM",
+   "seo": {
+    "category": "Pistol",
+    "type": "USP-S",
+    "__typename": "SeoType"
+   },
+   "rarity": "Covert",
+   "rarity_ext": {
+    "id": "Covert",
+    "name": "Covert",
+    "__typename": "RarityExtraType"
+   },
+   "slot": "Normal",
+   "stattrak": false,
+   "stattrak_name": "StatTrak™ USP-S | Printstream (Battle-Scarred)",
+   "links": {
+    "view_3d": true,
+    "view_in_game": false,
+    "view_screenshot": true,
+    "view_refresh_image": false,
+    "view_on_fastcup": true,
+    "__typename": "ItemLinksType"
+   },
+   "stickers": [
+    {
+     "image": "https://cdn2.csgo.com/item/image/width=300/Sticker%20%7C%20MOUZ%20%7C%20Budapest%202025.webp",
+     "name": "MOUZ | Budapest 2025",
+     "id": "11000000102",
+     "price": 0.03,
+     "currency": "USD",
+     "paintwear": 0.6800000071525574,
+     "type": "Sticker",
+     "market_price": null,
+     "market_hash_name": "Sticker | MOUZ | Budapest 2025",
+     "__typename": "StickerType"
+    }
+   ],
+   "charms": [],
+   "tags": null,
+   "type": [
+    "Pistol"
+   ],
+   "currency": "USD",
+   "features": null,
+   "float": {
+    "paintindex": 1142,
+    "paintseed": 602,
+    "paintwear": 0.73557186126708,
+    "screenshot": null,
+    "__typename": "ItemFloatType"
+   },
+   "id": "11000000103",
+   "my_item": false,
+   "my_order": null,
+   "my_notify": null,
+   "status": "ONLINE",
+   "image_512": "https://cdn2.csgo.com/item/image/width=512/USP-S%20%7C%20Printstream%20%28Battle-Scarred%29.webp",
+   "market_hash_name": "USP-S | Printstream (Battle-Scarred)",
+   "market_name": "USP-S | Printstream (Battle-Scarred)",
+   "market_name_ext": {
+    "subtitle": "Printstream",
+    "title": "USP-S",
+    "__typename": "HashNameExtraType"
+   },
+   "quality_ext": {
+    "id": "Battle-Scarred",
+    "subtitle": "Battle-Scarred",
+    "title": "BS",
+    "__typename": "QualityExtraType"
+   },
+   "phase": "",
+   "phase_short": "",
+   "__typename": "ItemType",
+   "seller": {
+    "nick": null,
+    "avatar": null,
+    "chance_to_transfer": 100,
+    "steam_lvl": 10,
+    "profile": null,
+    "hidden": true
+   }
+  }
+ }
+}

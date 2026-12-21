@@ -1,0 +1,206 @@
+{
+ "offers": [
+  {
+   "offerId": "00000001-0000-4000-8000-000000000000",
+   "assetId": "9060955276:8551512447:50000000133:730",
+   "priceCents": 110000,
+   "createdAt": "2026-10-03T16:32:09.261412005Z",
+   "locked": false,
+   "recommendedPrice": 114400,
+   "overpriced": false,
+   "overpricePercent": 0,
+   "discount": 16,
+   "cheapestBySteamAnalyst": true,
+   "title": "Souvenir AWP | Silk Tiger (Factory New)",
+   "name": "AWP | Silk Tiger",
+   "image": "https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_C9k-_upbbZ-H_KfG2KvzedxuPUnTXywkU1x4DvXztz_dH2WZlQkXMEhFrFY5BDrm9HhMurq4AfdiYxAnDK-0H0fPMTeBA",
+   "slug": "awp-silk-tiger",
+   "categoryPath": "sniper rifle/awp",
+   "gameId": "a8db",
+   "backgroundColor": "d32ce6",
+   "tradable": true,
+   "withdrawable": true,
+   "tradeProtectionRemoved": false,
+   "cs2": {
+    "exterior": "factory new",
+    "category": "souvenir",
+    "quality": "classified",
+    "floatValue": "0.04150041937828064",
+    "paintSeed": 873,
+    "stickers": [
+     {
+      "name": "Mirage (Gold)",
+      "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/tournament_assets/de_mirage_cs2_gold.781778113b85be3388c06ebd3d886a57d707334e.png",
+      "slot": 0
+     },
+     {
+      "name": "PARIVISION (Gold) | Cologne 2026",
+      "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2026/pari_gold.6816701a8033661337fa3cdb70a40e2ace3c1861.png",
+      "slot": 1
+     },
+     {
+      "name": "Monte (Gold) | Cologne 2026",
+      "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2026/mont_gold.ac047b003fe60dd929bb5f4a87c771613d7db0d3.png",
+      "slot": 2
+     },
+     {
+      "name": "nota (Gold) | Cologne 2026",
+      "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2026/sig_nota_gold.52d917ff4a1969c45d9b1af45564067a33cf46ea.png",
+      "slot": 3
+     }
+    ]
+   },
+   "isNew": false,
+   "type": "p2p"
+  },
+  {
+   "offerId": "00000002-0000-4000-8000-000000000000",
+   "assetId": "10000001-0000-4000-8000-000000000000",
+   "priceCents": 1380000,
+   "createdAt": "2026-10-07T22:05:13Z",
+   "locked": false,
+   "recommendedPrice": 1433119,
+   "overpriced": false,
+   "overpricePercent": 0,
+   "discount": 16,
+   "cheapestBySteamAnalyst": true,
+   "title": "AK-47 | Wild Lotus (Factory New)",
+   "name": "AK-47 | Wild Lotus",
+   "image": "https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlV61-LPGdCliWzeFkse1WQyC0nQlpsDuGyt-pdnyRPA4hDcYkR-QPuhi-wdPuYbyx5AaMidkQnC_-2ilIuzErvbi4ijV5Mw",
+   "slug": "ak-47-wild-lotus",
+   "categoryPath": "rifle/ak-47",
+   "gameId": "a8db",
+   "backgroundColor": "eb4b4b",
+   "tradable": true,
+   "withdrawable": true,
+   "tradeProtectionRemoved": true,
+   "unlockDate": "2026-09-23T00:00:00Z",
+   "settlementTime": "2026-09-23T00:00:00Z",
+   "cs2": {
+    "exterior": "factory new",
+    "category": "normal",
+    "quality": "covert",
+    "floatValue": "0.062128759920597076",
+    "paintSeed": 802
+   },
+   "isNew": false,
+   "type": "dmarket"
+  },
+  {
+   "offerId": "00000003-0000-4000-8000-000000000000",
+   "assetId": "10000002-0000-4000-8000-000000000000",
+   "priceCents": 41470,
+   "createdAt": "2026-10-09T00:35:06Z",
+   "locked": false,
+   "recommendedPrice": 39407,
+   "overpriced": false,
+   "overpricePercent": 0,
+   "discount": 71,
+   "title": "★ StatTrak™ Flip Knife | Gamma Doppler (Factory New)",
+   "name": "★ Flip Knife | Gamma Doppler",
+   "image": "https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1d4_u-V6VgH_eSA2qR_up5oPFlSjuMhRUmoDjRpYPwJiPTcFN2XJshE-ZfuhS-w9PgMuuxtQTZ2YoRzXj_3Ssf6ntp6rxWUass-KDJz1aW7hm8L5o",
+   "slug": "flip-knife-gamma-doppler",
+   "categoryPath": "knife/flip knife",
+   "gameId": "a8db",
+   "backgroundColor": "eb4b4b",
+   "tradable": true,
+   "withdrawable": true,
+   "tradeProtectionRemoved": true,
+   "unlockDate": "2026-09-27T07:00:00Z",
+   "settlementTime": "2026-09-27T07:00:00Z",
+   "cs2": {
+    "exterior": "factory new",
+    "category": "stattrak™",
+    "quality": "covert",
+    "floatValue": "0.04615028202533722",
+    "phase": "phase-4",
+    "paintSeed": 736
+   },
+   "isNew": false,
+   "type": "dmarket"
+  },
+  {
+   "offerId": "00000004-0000-4000-8000-000000000000",
+   "assetId": "10000003-0000-4000-8000-000000000000",
+   "priceCents": 43500,
+   "createdAt": "2026-10-03T08:49:13Z",
+   "locked": false,
+   "recommendedPrice": 31015,
+   "overpriced": false,
+   "overpricePercent": 0,
+   "discount": 66,
+   "title": "AK-47 | B the Monster (Factory New)",
+   "name": "AK-47 | B the Monster",
+   "image": "https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0P24bbZ9IeOAMWqfz_1itfNWTiLnwiIrujqNjsGocC6QPQNyA8FxReZYtEHrw4ezMe_nsgbWjYIXni782ipA5yxv5OkET-N7rajaE730",
+   "slug": "ak-47-b-the-monster",
+   "categoryPath": "rifle/ak-47",
+   "gameId": "a8db",
+   "backgroundColor": "eb4b4b",
+   "tradable": false,
+   "withdrawable": false,
+   "tradeProtectionRemoved": false,
+   "unlockDate": "2026-10-10T09:00:00Z",
+   "settlementTime": "2026-10-10T09:00:00Z",
+   "cs2": {
+    "exterior": "factory new",
+    "category": "normal",
+    "quality": "covert",
+    "floatValue": "0.06502925604581833",
+    "paintSeed": 138,
+    "stickers": [
+     {
+      "name": "FURIA (Holo) | Paris 2023",
+      "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/paris2023/furi_holo.520b48fd0ee56eb6e1586a907d963b0c122def71.png",
+      "slot": 0
+     }
+    ],
+    "charms": [
+     {
+      "name": "BIG (Holo) | Cologne 2026",
+      "image": "https://cdn.steamstatic.com/apps/730/icons/econ/stickers/cologne2026/big_holo_1355_37.2d78ab33f9a6bc7b0c39f7569d36064ace731c4e.png"
+     }
+    ]
+   },
+   "isNew": false,
+   "type": "dmarket"
+  },
+  {
+   "offerId": "00000005-0000-4000-8000-000000000000",
+   "assetId": "10000004-0000-4000-8000-000000000000",
+   "priceCents": 39040,
+   "createdAt": "2026-10-03T12:21:53Z",
+   "locked": false,
+   "recommendedPrice": 40040,
+   "overpriced": false,
+   "overpricePercent": 0,
+   "discount": 67,
+   "cheapestBySteamAnalyst": true,
+   "title": "★ StatTrak™ Bayonet | Fade (Factory New)",
+   "name": "★ Bayonet | Fade",
+   "image": "https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLzn4_v8ydP0POvV6JsJPWsAm6Xyfo45-BrHniwzUh24jjVm4qgInnCOA4mDscmEeVcsBXtkN22P-yx5waNg5UFk3tAoG85FQ",
+   "slug": "bayonet-fade",
+   "categoryPath": "knife/bayonet",
+   "gameId": "a8db",
+   "backgroundColor": "eb4b4b",
+   "tradable": true,
+   "withdrawable": true,
+   "tradeProtectionRemoved": true,
+   "unlockDate": "2026-09-25T19:00:00Z",
+   "settlementTime": "2026-09-25T19:00:00Z",
+   "cs2": {
+    "exterior": "factory new",
+    "category": "stattrak™",
+    "quality": "covert",
+    "floatValue": "0.02399609237909317",
+    "fadePercent": 80.82,
+    "paintSeed": 705
+   },
+   "isNew": false,
+   "type": "dmarket"
+  }
+ ],
+ "pageToken": "",
+ "total": {
+  "items": 10000
+ }
+}

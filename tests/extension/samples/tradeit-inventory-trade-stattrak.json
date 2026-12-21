@@ -1,0 +1,118 @@
+{
+ "_note": "GET .../api/v2/inventory/data?...&context=trade&fresh=true&isForStore=0 on /csgo/trade; one single-asset StatTrak row whose stickerSlots carry offsets and rotation; bot steam id removed; asset id invented",
+ "items": [
+  {
+   "assetId": "50000000140",
+   "classId": "7993046572",
+   "steamId": "(bot steam id removed)",
+   "price": 906358,
+   "priceForTrade": 906358,
+   "sitePrice": 906358,
+   "storePrice": 502555,
+   "stablePrice": 509310,
+   "botIndex": 113,
+   "floatValue": 0.06833212822675705,
+   "paintIndex": 180,
+   "isVanilla": false,
+   "patternIndex": 286,
+   "defIndex": 7,
+   "stickerSlots": [
+    {
+     "id": 7885,
+     "slot": 2,
+     "offsetX": -0.1821673959493637,
+     "offsetY": 0.005574673414230347,
+     "rotation": -90
+    },
+    {
+     "id": 7886,
+     "slot": 0,
+     "offsetX": -0.3078485429286957,
+     "offsetY": -0.01344725489616394,
+     "rotation": -81
+    },
+    {
+     "id": 7886,
+     "slot": 0,
+     "offsetX": -0.31846657395362854,
+     "offsetY": 0.017615467309951782,
+     "rotation": -52.5
+    },
+    {
+     "id": 7919,
+     "slot": 0,
+     "offsetX": -0.2495274841785431,
+     "offsetY": 0.00003102421760559082
+    },
+    {
+     "id": 11233,
+     "slot": 1,
+     "offsetX": -0.27260032296180725,
+     "offsetY": -0.02161511778831482,
+     "rotation": -72
+    }
+   ],
+   "metaMappings": {
+    "rarity": 4,
+    "collection": 20,
+    "type": 11
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0PSneqF-JeKDC2mE_u995LZWTTuygxIYvzSCkpu3cnvFPQB2DpUkROFY4Rntw93lP7i241DbiI1BxSuviHlKunk_6-sHU71lpPMTRLyP4Q/256fx256f",
+   "name": "StatTrak™ AK-47 | Fire Serpent (Factory New)",
+   "colors": [
+    "#008000"
+   ],
+   "urlSlug": "ak-47-fire-serpent",
+   "score": 2,
+   "wantedStock": 1,
+   "currentStock": 1,
+   "steamTags": [
+    "Rifle",
+    "AK-47",
+    "The Bravo Collection",
+    "StatTrak™",
+    "Covert",
+    "Factory New"
+   ],
+   "stickers": [
+    {
+     "link": "stickers/community/elemental_craft/paper_flames_two.8fe6a496810dc542d9a3ad1a3b660e7fcf43222c.png",
+     "name": "High Heat",
+     "price": 70,
+     "skinImgName": "Sticker | High Heat"
+    },
+    {
+     "link": "stickers/community/elemental_craft/paper_flames.7fa96852d1636425c3017ef511c1c92865b61d1a.png",
+     "name": "Hot Rod Heat",
+     "price": 8,
+     "skinImgName": "Sticker | Hot Rod Heat"
+    },
+    {
+     "link": "stickers/community/elemental_craft/paper_flames.7fa96852d1636425c3017ef511c1c92865b61d1a.png",
+     "name": "Hot Rod Heat",
+     "price": 8,
+     "skinImgName": "Sticker | Hot Rod Heat"
+    },
+    {
+     "link": "stickers/community/sticker_craft/lenticular_googly_eye.597cb831c9a91db1acc12b249445fddd81a21133.png",
+     "name": "Googly Eye (Lenticular)",
+     "price": 1444,
+     "skinImgName": "Sticker | Googly Eye (Lenticular)"
+    },
+    {
+     "link": "stickers/community/jackass/lenticular_electric_avenue.27501139f014a283792372d77630ad038050ab13.png",
+     "name": "Electric Avenue (Lenticular)",
+     "price": 319,
+     "skinImgName": "Sticker | Electric Avenue (Lenticular)"
+    }
+   ],
+   "createdAt": "2026-09-23T20:37:12.476Z",
+   "tradedAt": "2026-09-23T20:37:12.476Z",
+   "groupId": 39220,
+   "onlyStore": false,
+   "storeBasePrice": 517284,
+   "insl": "190995F0F4B8A318011E39AD18311F291021AEFAB6F51A59871B511949197B0D111B09D424341919ADDB240E9323A75CD9B2AF227B0D111909D724341919BBDB244A8784A75CF94845A57B0D111909D7243419194BDB241417BAA75C495789257B16111909F624243B9D66A75C19391B217B0D111809F84E34191989DB245C8B92A75C290BA8A5719A99999915691D9DEED72E",
+   "invl": "(bot steam id removed)"
+  }
+ ]
+}

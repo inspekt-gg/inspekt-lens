@@ -1,0 +1,206 @@
+{
+ "data": {
+  "items": {
+   "paginatorInfo": {
+    "count": 4,
+    "currentPage": 0,
+    "hasMorePages": true,
+    "perPage": 150,
+    "total": 10000
+   },
+   "data": [
+    {
+     "color": "eb4b4b",
+     "colors": [
+      "white",
+      "black",
+      "grey"
+     ],
+     "id": null,
+     "currency": "USD",
+     "stattrak": false,
+     "slot": "",
+     "popularity": 1492,
+     "features": null,
+     "rarity": "Covert",
+     "my_item": false,
+     "source": "STEAM",
+     "rarity_ext": {
+      "id": "Covert",
+      "name": "Covert",
+      "__typename": "RarityExtraType"
+     },
+     "ctp": 14,
+     "quality": "BS",
+     "phase": "",
+     "descriptions": null,
+     "type": [
+      "Covert",
+      "Pistol",
+      "Normal"
+     ],
+     "tags": null,
+     "image_512": "https://cdn2.csgo.com/item/image/width=512/USP-S%20%7C%20Printstream%20%28Battle-Scarred%29.webp",
+     "image_100": "https://cdn2.csgo.com/item/image/width=100/USP-S%20%7C%20Printstream%20%28Battle-Scarred%29.webp",
+     "image_150": "https://cdn2.csgo.com/item/image/width=150/USP-S%20%7C%20Printstream%20%28Battle-Scarred%29.webp",
+     "image_300": "https://cdn2.csgo.com/item/image/width=300/USP-S%20%7C%20Printstream%20%28Battle-Scarred%29.webp",
+     "seo": {
+      "category": "Pistol",
+      "type": "USP-S",
+      "__typename": "SeoType"
+     },
+     "market_hash_name": "USP-S | Printstream (Battle-Scarred)",
+     "market_name": "USP-S | Printstream (Battle-Scarred)",
+     "price": 31.37,
+     "stickers": [],
+     "charms": [],
+     "__typename": "ItemType"
+    },
+    {
+     "color": "d32ce6",
+     "colors": [
+      "brown",
+      "white",
+      "grey"
+     ],
+     "id": null,
+     "currency": "USD",
+     "stattrak": false,
+     "slot": "",
+     "popularity": 1478,
+     "features": null,
+     "rarity": "Classified",
+     "my_item": false,
+     "source": "STEAM",
+     "rarity_ext": {
+      "id": "Classified",
+      "name": "Classified",
+      "__typename": "RarityExtraType"
+     },
+     "ctp": 14,
+     "quality": "BS",
+     "phase": "",
+     "descriptions": null,
+     "type": [
+      "Classified",
+      "Rifle",
+      "Normal"
+     ],
+     "tags": null,
+     "image_512": "https://cdn2.csgo.com/item/image/width=512/AK-47%20%7C%20Crane%20Flight%20%28Battle-Scarred%29.webp",
+     "image_100": "https://cdn2.csgo.com/item/image/width=100/AK-47%20%7C%20Crane%20Flight%20%28Battle-Scarred%29.webp",
+     "image_150": "https://cdn2.csgo.com/item/image/width=150/AK-47%20%7C%20Crane%20Flight%20%28Battle-Scarred%29.webp",
+     "image_300": "https://cdn2.csgo.com/item/image/width=300/AK-47%20%7C%20Crane%20Flight%20%28Battle-Scarred%29.webp",
+     "seo": {
+      "category": "Rifle",
+      "type": "AK-47",
+      "__typename": "SeoType"
+     },
+     "market_hash_name": "AK-47 | Crane Flight (Battle-Scarred)",
+     "market_name": "AK-47 | Crane Flight (Battle-Scarred)",
+     "price": 7.518,
+     "stickers": [],
+     "charms": [],
+     "__typename": "ItemType"
+    },
+    {
+     "color": "eb4b4b",
+     "colors": [
+      "black",
+      "white",
+      "green",
+      "grey"
+     ],
+     "id": null,
+     "currency": "USD",
+     "stattrak": false,
+     "slot": "",
+     "popularity": 302,
+     "features": null,
+     "rarity": "Covert",
+     "my_item": false,
+     "source": "STEAM",
+     "rarity_ext": {
+      "id": "Covert",
+      "name": "Covert",
+      "__typename": "RarityExtraType"
+     },
+     "ctp": 0,
+     "quality": "FT",
+     "phase": "emerald",
+     "descriptions": null,
+     "type": [
+      "Covert",
+      "Pistol",
+      "Normal"
+     ],
+     "tags": null,
+     "image_512": "https://cdn2.csgo.com/item/image/width=512/emerald/Glock-18%20%7C%20Gamma%20Doppler%20%28Field-Tested%29.webp",
+     "image_100": "https://cdn2.csgo.com/item/image/width=100/emerald/Glock-18%20%7C%20Gamma%20Doppler%20%28Field-Tested%29.webp",
+     "image_150": "https://cdn2.csgo.com/item/image/width=150/emerald/Glock-18%20%7C%20Gamma%20Doppler%20%28Field-Tested%29.webp",
+     "image_300": "https://cdn2.csgo.com/item/image/width=300/emerald/Glock-18%20%7C%20Gamma%20Doppler%20%28Field-Tested%29.webp",
+     "seo": {
+      "category": "Pistol",
+      "type": "Glock-18",
+      "__typename": "SeoType"
+     },
+     "market_hash_name": "Glock-18 | Gamma Doppler (Field-Tested)",
+     "market_name": "Glock-18 | Gamma Doppler (Field-Tested)",
+     "price": 208.96,
+     "stickers": [],
+     "charms": [],
+     "__typename": "ItemType"
+    },
+    {
+     "color": "d32ce6",
+     "colors": [
+      "black",
+      "red",
+      "brown",
+      "grey"
+     ],
+     "id": null,
+     "currency": "USD",
+     "stattrak": true,
+     "slot": "",
+     "popularity": 767,
+     "features": null,
+     "rarity": "Classified",
+     "my_item": false,
+     "source": "STEAM",
+     "rarity_ext": {
+      "id": "Classified",
+      "name": "Classified",
+      "__typename": "RarityExtraType"
+     },
+     "ctp": 11,
+     "quality": "FT",
+     "phase": "",
+     "descriptions": null,
+     "type": [
+      "StatTrak™",
+      "Classified",
+      "Sniper",
+      "Rifle"
+     ],
+     "tags": null,
+     "image_512": "https://cdn2.csgo.com/item/image/width=512/StatTrak%E2%84%A2%20AWP%20%7C%20Mortis%20%28Field-Tested%29.webp",
+     "image_100": "https://cdn2.csgo.com/item/image/width=100/StatTrak%E2%84%A2%20AWP%20%7C%20Mortis%20%28Field-Tested%29.webp",
+     "image_150": "https://cdn2.csgo.com/item/image/width=150/StatTrak%E2%84%A2%20AWP%20%7C%20Mortis%20%28Field-Tested%29.webp",
+     "image_300": "https://cdn2.csgo.com/item/image/width=300/StatTrak%E2%84%A2%20AWP%20%7C%20Mortis%20%28Field-Tested%29.webp",
+     "seo": {
+      "category": "Sniper Rifle",
+      "type": "AWP",
+      "__typename": "SeoType"
+     },
+     "market_hash_name": "StatTrak™ AWP | Mortis (Field-Tested)",
+     "market_name": "StatTrak™ AWP | Mortis (Field-Tested)",
+     "price": 6.457,
+     "stickers": [],
+     "charms": [],
+     "__typename": "ItemType"
+    }
+   ]
+  }
+ }
+}

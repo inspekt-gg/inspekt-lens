@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- extension/content/frame-host.html: the extension page the "View in 3D"
+     window (content/modal.js) moves its frame into on a Steam inventory, when
+     the page's own policy refuses a frame to inspekt.gg. The embed's URL is
+     in the hash; content/frame-host.js checks it, frames it at full size and
+     passes the embed's messages on to the Steam page. Web accessible to
+     https://steamcommunity.com/* only (manifest.json). ext-steam, 10 December
+     2026. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>inspekt.gg 3D view</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<script src="frame-host.js"></script>
+</body>
+</html>

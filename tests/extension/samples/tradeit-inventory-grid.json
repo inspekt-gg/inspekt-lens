@@ -1,0 +1,134 @@
+{
+ "_note": "GET https://tradeit.gg/api/v2/inventory/data?gameId=730&offset=0&limit=120&sortType=Popularity&searchValue=&minFloat=0&maxFloat=1&showTradeLock=true&onlyTradeLock=false&showUserListing=true&stickerName=&context=store&fresh=true&isForStore=1 ; 3 of 120 rows: a group row (no asset fields), a single-asset row (Doppler with phase, insl), a multi-stock group row; counts keyed by groupId = stock; bot steam ids removed; asset ids invented",
+ "items": [
+  {
+   "price": 46,
+   "priceForTrade": 46,
+   "metaMappings": {
+    "rarity": 0,
+    "collection": 104,
+    "type": 1
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bj35VTqVBP4io_frnMVu6b-avA-JqSSCjSWwuhz47U9TCzlxh9yt2WGnNqgIi-fbgUkWMNxFPlK7EdIJF6a2Q/256fx256f",
+   "name": "Recoil Case",
+   "score": 1,
+   "steamTags": [
+    "Container",
+    "Recoil Case",
+    "The Recoil Collection",
+    "Normal"
+   ],
+   "createdAt": "2026-09-23T20:27:10.808Z",
+   "tradedAt": "2026-10-09T19:00:00.000Z",
+   "groupId": 337873,
+   "classId": "4901046679",
+   "sitePrice": 46,
+   "onlyStore": false,
+   "storePrice": 26,
+   "storeBasePrice": 36,
+   "stablePrice": 24,
+   "paintIndex": 0,
+   "isVanilla": false,
+   "hasSouvenir": false,
+   "avgDeliveryTime": [],
+   "deliveryType": [],
+   "tradeLockDay": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "assetId": "50000000136",
+   "classId": "7993040524",
+   "steamId": "(bot steam id removed)",
+   "price": 1247885,
+   "priceForTrade": 1247885,
+   "sitePrice": 1247885,
+   "storePrice": 653451,
+   "stablePrice": 653451,
+   "botIndex": 38,
+   "floatValue": 0.021527297794818878,
+   "paintIndex": 619,
+   "isVanilla": false,
+   "patternIndex": 429,
+   "defIndex": 515,
+   "metaMappings": {
+    "rarity": 4,
+    "collection": 21,
+    "type": 6
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Z-ua6bbZrLOmsD2qv0u9moOlgXSyMmBw1sTGAk5X8JRTFAVp5Xco0W-ENtRXswYC1Mu_ks1fdjN9EyiqthiMbvHtv5btQBPck-KbT2gnHM-Ajoc5Ufn65u8U/256fx256f",
+   "name": "★ Butterfly Knife | Doppler Sapphire (Factory New)",
+   "phase": "Sapphire",
+   "urlSlug": "butterfly-knife-doppler",
+   "score": 2,
+   "wantedStock": 1,
+   "currentStock": 1,
+   "steamTags": [
+    "Knife",
+    "Butterfly Knife",
+    "The Breakout Collection",
+    "★",
+    "Covert",
+    "Factory New"
+   ],
+   "createdAt": "2026-09-23T20:27:11.364Z",
+   "tradedAt": "2026-09-23T20:27:11.364Z",
+   "groupId": 185372,
+   "onlyStore": false,
+   "storeBasePrice": 681777,
+   "insl": "4353CBAAAEE2F9425BC04763A8476B4573407BC7F782A64003EE402BC0C3C3C34F33479E9465A5",
+   "invl": "(bot steam id removed)"
+  },
+  {
+   "price": 177279,
+   "priceForTrade": 177279,
+   "metaMappings": {
+    "rarity": 4,
+    "type": 6
+   },
+   "imgURL": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Wts2sab1iLvWHMWad_up5oPFlSjuMhRUmoDjWpYPwJiPTcFBzDcQhFuJf4BiwmtzmP7iw5QXc3YsUzn6oiikauCg44uoEAqQl_6bJz1aWfAW50lg/256fx256f",
+   "name": "★ M9 Bayonet | Doppler Phase 3 (Factory New)",
+   "phase": "Phase 3",
+   "score": 4,
+   "steamTags": [
+    "Knife",
+    "M9 Bayonet",
+    "",
+    "★",
+    "Covert",
+    "Factory New"
+   ],
+   "createdAt": "2026-09-23T20:27:10.942Z",
+   "tradedAt": "2026-09-23T20:27:10.942Z",
+   "groupId": 185465,
+   "classId": "7993037653",
+   "sitePrice": 177279,
+   "onlyStore": false,
+   "storePrice": 91856,
+   "storeBasePrice": 91135,
+   "stablePrice": 88899,
+   "paintIndex": 420,
+   "isVanilla": false,
+   "hasSouvenir": false,
+   "avgDeliveryTime": [],
+   "deliveryType": [],
+   "tradeLockDay": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "counts": {
+  "185372": 1,
+  "185465": 12,
+  "337873": 765
+ }
+}

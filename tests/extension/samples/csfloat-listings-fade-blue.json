@@ -1,0 +1,505 @@
+{
+ "_note": "GET https://csfloat.com/api/v1/listings?limit=40&min_ref_qty=20 (logged out, first page, 2 October 2026); the 7 of 40 rows that carry item.fade or item.blue_gem; seller and bidder fields redacted; listing, bid, asset and screenshot ids invented",
+ "data": [
+  {
+   "id": "9000000000000000103",
+   "created_at": "2026-10-02T15:29:27.430085Z",
+   "type": "auction",
+   "price": 3800,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 84337,
+    "float_factor": 1,
+    "predicted_price": 84337,
+    "quantity": 196,
+    "last_updated": "2026-10-02T15:28:21.309819Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000109",
+    "def_index": 507,
+    "paint_index": 44,
+    "paint_seed": 152,
+    "float_value": 0.14855091273784637,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SH1ifyOJztN5lRi67gVNz5DvUmdj4eXuWOFAhAsF4RLFc5BC4xtbuY7yx7wDbgo9CzSj2h3xK8G81tB_XeHWq",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ Karambit | Case Hardened (Minimal Wear)",
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000002",
+    "cs2_screenshot_at": "2026-03-20T11:50:06.102896Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ Karambit | Case Hardened",
+    "wear_name": "Minimal Wear",
+    "description": "It has been color case-hardened through the application of wood charcoal at high temperatures.\\n\\n<i>A little color never hurt anyone</i>",
+    "badges": [
+     "blue_gem_2"
+    ],
+    "blue_gem": {
+     "backside_blue": 6.22,
+     "backside_purple": 4.84,
+     "backside_gold": 88.94,
+     "playside_blue": 73.87,
+     "playside_purple": 14.2,
+     "playside_gold": 11.93
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010EDE8EDA1BA0118FB03202C2806300338BBBBE0F00340980187F8C5A0",
+    "gs_sig": "00000000000000000002"
+   },
+   "is_seller": false,
+   "min_offer_price": 3496,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 63,
+   "auction_details": {
+    "reserve_price": 100,
+    "top_bid": {
+     "id": "9000000000000000104",
+     "created_at": "2026-10-02T19:13:30.221788Z",
+     "price": 3800,
+     "contract_id": "9000000000000000103",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-09T15:29:27.429022Z",
+    "min_next_bid": 3900
+   }
+  },
+  {
+   "id": "9000000000000000105",
+   "created_at": "2026-10-02T13:34:10.243631Z",
+   "type": "auction",
+   "price": 26006,
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 84337,
+    "float_factor": 1,
+    "predicted_price": 84337,
+    "quantity": 196,
+    "last_updated": "2026-10-02T19:34:00.780825Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000110",
+    "def_index": 507,
+    "paint_index": 44,
+    "paint_seed": 670,
+    "float_value": 0.10198340564966202,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SH1ifyOJztN5lRi67gVNz5DvUmdj4eXuWOFAhAsF4RLFc5BC4xtbuY7yx7wDbgo9CzSj2h3xK8G81tB_XeHWq",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ Karambit | Case Hardened (Minimal Wear)",
+    "low_rank": 737,
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000003",
+    "cs2_screenshot_at": "2026-08-21T22:58:06.473599Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ Karambit | Case Hardened",
+    "wear_name": "Minimal Wear",
+    "description": "It has been color case-hardened through the application of wood charcoal at high temperatures.\\n\\n<i>A little color never hurt anyone</i>",
+    "badges": [
+     "blue_gem_3"
+    ],
+    "blue_gem": {
+     "backside_blue": 21.99,
+     "backside_purple": 12.47,
+     "backside_gold": 65.54,
+     "playside_blue": 70.73,
+     "playside_purple": 9.24,
+     "playside_gold": 20.04
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010EEE8EDA1BA0118FB03202C2806300338ADB9C3EE03409E0569D28AC8",
+    "gs_sig": "00000000000000000003"
+   },
+   "is_seller": false,
+   "min_offer_price": 24706,
+   "max_offer_discount": 500,
+   "is_watchlisted": false,
+   "watchers": 94,
+   "auction_details": {
+    "reserve_price": 100,
+    "top_bid": {
+     "id": "9000000000000000106",
+     "created_at": "2026-10-02T19:12:05.831611Z",
+     "price": 26006,
+     "contract_id": "9000000000000000105",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-09T13:34:10.242548Z",
+    "min_next_bid": 26506
+   }
+  },
+  {
+   "id": "9000000000000000107",
+   "created_at": "2026-10-02T12:00:24.47358Z",
+   "type": "auction",
+   "price": 9806,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 67684,
+    "float_factor": 1,
+    "predicted_price": 67684,
+    "quantity": 513,
+    "last_updated": "2026-10-02T17:57:08.587206Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000111",
+    "def_index": 515,
+    "paint_index": 44,
+    "paint_seed": 265,
+    "float_value": 0.2836526930332184,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Z-ua6bbZrLOmsD3avzud6teVWQiy3nAgq_TvWmNiseXyfbQ4pCcElF7ZbsRe6kIXmN7ixsQfYiIpHm337inlB6il1o7FVbEGRqH0",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ Butterfly Knife | Case Hardened (Field-Tested)",
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000004",
+    "cs2_screenshot_at": "2026-09-04T00:05:26.781073Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ Butterfly Knife | Case Hardened",
+    "wear_name": "Field-Tested",
+    "description": "It has been color case-hardened through the application of wood charcoal at high temperatures.\\n\\n<i>A little color never hurt anyone</i>",
+    "collection": "The Breakout Collection",
+    "blue_gem": {
+     "backside_blue": 41.04,
+     "backside_purple": 19.07,
+     "backside_gold": 39.88,
+     "playside_blue": 39.12,
+     "playside_purple": 19.86,
+     "playside_gold": 41.02
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010EFE8EDA1BA01188304202C2806300338EDF5C4F403408902E16D09A0",
+    "gs_sig": "00000000000000000004"
+   },
+   "is_seller": false,
+   "min_offer_price": 1962,
+   "max_offer_discount": 8000,
+   "is_watchlisted": false,
+   "watchers": 33,
+   "auction_details": {
+    "reserve_price": 100,
+    "top_bid": {
+     "id": "9000000000000000108",
+     "created_at": "2026-10-02T13:40:54.763122Z",
+     "price": 9806,
+     "contract_id": "9000000000000000107",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-05T12:00:24.472359Z",
+    "min_next_bid": 9906
+   }
+  },
+  {
+   "id": "9000000000000000109",
+   "created_at": "2026-09-30T18:49:23.161036Z",
+   "type": "auction",
+   "price": 20500,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": false
+   },
+   "reference": {
+    "base_price": 74044,
+    "float_factor": 1.02994,
+    "predicted_price": 76261,
+    "quantity": 440,
+    "last_updated": "2026-10-02T18:48:45.824214Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000112",
+    "def_index": 523,
+    "paint_index": 38,
+    "paint_seed": 919,
+    "float_value": 0.01463739387691021,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1M5vahf6lsK_WBMWaR_uh3tORWQyC0nQlpsmXcnNaoeHuTZwUiWMZzRrVZsxm9x9ThNrzj4QCPjdhNmHj73S9KujErvbhX2ACGeQ",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ Talon Knife | Fade (Factory New)",
+    "tradable": 0,
+    "inspect_link": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F0E8EDA1BA01188B0420262806300338AEA3BFE303409707C3399450",
+    "cs2_screenshot_id": "8000000000000000005",
+    "cs2_screenshot_at": "2026-09-18T08:57:53.292775Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ Talon Knife | Fade",
+    "wear_name": "Factory New",
+    "description": "It has been painted by airbrushing transparent paints that fade together over a chrome base coat.\\n\\n<i>This isn't just a weapon, it's a conversation piece - Imogen, Arms Dealer In Training</i>",
+    "fade": {
+     "seed": 919,
+     "percentage": 92.94654,
+     "rank": 364,
+     "type": "fade"
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F0E8EDA1BA01188B0420262806300338AEA3BFE303409707C3399450",
+    "gs_sig": "00000000000000000005"
+   },
+   "is_seller": false,
+   "min_offer_price": 18860,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 60,
+   "auction_details": {
+    "reserve_price": 100,
+    "top_bid": {
+     "id": "9000000000000000110",
+     "created_at": "2026-10-02T16:24:32.847799Z",
+     "price": 20500,
+     "contract_id": "9000000000000000109",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-07T18:49:23.159272Z",
+    "min_next_bid": 20750
+   }
+  },
+  {
+   "id": "9000000000000000111",
+   "created_at": "2026-09-27T18:14:08.252332Z",
+   "type": "auction",
+   "price": 102525,
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 138035,
+    "float_factor": 1.01024,
+    "predicted_price": 139448,
+    "quantity": 343,
+    "last_updated": "2026-10-02T18:16:53.115723Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000113",
+    "def_index": 4,
+    "paint_index": 38,
+    "paint_seed": 271,
+    "float_value": 0.034944772720336914,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL2kpnj9h1a7s2oaaBoH_yaCW-Ej-8u5bZvHnq1w0Vz62TUzNj4eCiVblMmXMAkROJeskLpkdXjMrzksVTAy9US8PY25So",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 4,
+    "quality": 4,
+    "market_hash_name": "Glock-18 | Fade (Factory New)",
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000006",
+    "cs2_screenshot_at": "2026-09-09T21:07:20.968655Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Restricted",
+    "type_name": "Skin",
+    "item_name": "Glock-18 | Fade",
+    "wear_name": "Factory New",
+    "description": "It has been painted by airbrushing transparent paints that fade together over a chrome base coat.\\n\\n<i>This isn't just a weapon, it's a conversation piece - Imogen, Arms Dealer In Training</i>",
+    "collection": "The Assault Collection",
+    "fade": {
+     "seed": 271,
+     "percentage": 93.97053,
+     "rank": 310,
+     "type": "fade"
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F1E8EDA1BA01180420262804300438C0C4BCE803408F0288B8958C",
+    "gs_sig": "00000000000000000006"
+   },
+   "is_seller": false,
+   "min_offer_price": 94323,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 114,
+   "auction_details": {
+    "reserve_price": 113,
+    "top_bid": {
+     "id": "9000000000000000112",
+     "created_at": "2026-10-01T10:45:36.796774Z",
+     "price": 102525,
+     "contract_id": "9000000000000000111",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-04T18:14:08.249216Z",
+    "min_next_bid": 105025
+   }
+  },
+  {
+   "id": "9000000000000000113",
+   "created_at": "2026-10-01T11:28:28.975352Z",
+   "type": "auction",
+   "price": 5945,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 42222,
+    "float_factor": 1,
+    "predicted_price": 42222,
+    "quantity": 125,
+    "last_updated": "2026-10-02T17:28:50.84776Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000114",
+    "def_index": 508,
+    "paint_index": 44,
+    "paint_seed": 871,
+    "float_value": 0.42059600353240967,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Wts2sab1iLvWHMWaB_uF_vORtcCS2kRQyvnPTwtegdSqUOwVxWcEjQu9b4BGxwdPuM7_g5VTe2ItMyC6vh3gf6SY__a9cBjqDXp7k",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ M9 Bayonet | Case Hardened (Well-Worn)",
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000007",
+    "cs2_screenshot_at": "2026-08-29T20:11:25.542124Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ M9 Bayonet | Case Hardened",
+    "wear_name": "Well-Worn",
+    "description": "It has been color case-hardened through the application of wood charcoal at high temperatures.\\n\\n<i>A little color never hurt anyone</i>",
+    "blue_gem": {
+     "backside_blue": 29.63,
+     "backside_purple": 17.29,
+     "backside_gold": 53.08,
+     "playside_blue": 48.13,
+     "playside_purple": 14.45,
+     "playside_gold": 37.42
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F2E8EDA1BA0118FC03202C2806300338DCB0DDF60340E7067AB3E7F0",
+    "gs_sig": "00000000000000000007"
+   },
+   "is_seller": false,
+   "min_offer_price": 5470,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 54,
+   "auction_details": {
+    "reserve_price": 5445,
+    "top_bid": {
+     "id": "9000000000000000114",
+     "created_at": "2026-10-02T15:18:24.26533Z",
+     "price": 5945,
+     "contract_id": "9000000000000000113",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-08T11:28:28.974274Z",
+    "min_next_bid": 6045
+   }
+  },
+  {
+   "id": "9000000000000000115",
+   "created_at": "2026-09-21T08:11:21.990487Z",
+   "type": "auction",
+   "price": 57500,
+   "description": "(seller text removed)",
+   "state": "listed",
+   "seller": {
+    "redacted": true,
+    "stall_public": true
+   },
+   "reference": {
+    "base_price": 86741,
+    "float_factor": 1.0801,
+    "predicted_price": 93689,
+    "quantity": 387,
+    "last_updated": "2026-10-02T20:20:13.2409Z",
+    "sticker_overpay": {}
+   },
+   "item": {
+    "asset_id": "50000000115",
+    "def_index": 508,
+    "paint_index": 38,
+    "paint_seed": 103,
+    "float_value": 0.03395752236247063,
+    "icon_url": "i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Wts2sab1iLvWHMWaR_uh3tORWQyC0nQlp4znQytr6cnjFbg8oC8BzRrQK50S-lNDgP-_r5wWP3t5CyX37jCIb7DErvbiJu9Hv_g",
+    "is_stattrak": false,
+    "is_souvenir": false,
+    "rarity": 6,
+    "quality": 3,
+    "market_hash_name": "★ M9 Bayonet | Fade (Factory New)",
+    "tradable": 0,
+    "cs2_screenshot_id": "8000000000000000008",
+    "cs2_screenshot_at": "2026-05-08T10:49:50.069272Z",
+    "is_commodity": false,
+    "type": "skin",
+    "rarity_name": "Covert",
+    "type_name": "Skin",
+    "item_name": "★ M9 Bayonet | Fade",
+    "wear_name": "Factory New",
+    "description": "It has been painted by airbrushing transparent paints that fade together over a chrome base coat.\\n\\n<i>This isn't just a weapon, it's a conversation piece - Imogen, Arms Dealer In Training</i>",
+    "fade": {
+     "seed": 103,
+     "percentage": 96.905396,
+     "rank": 167,
+     "type": "fade"
+    },
+    "serialized_inspect": "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%200010F3E8EDA1BA0118FC03202628063003388BAEACE80340672193D5D5",
+    "gs_sig": "00000000000000000008"
+   },
+   "is_seller": false,
+   "min_offer_price": 52900,
+   "max_offer_discount": 800,
+   "is_watchlisted": false,
+   "watchers": 200,
+   "auction_details": {
+    "reserve_price": 114,
+    "top_bid": {
+     "id": "9000000000000000116",
+     "created_at": "2026-10-02T18:38:06.684827Z",
+     "price": 57500,
+     "contract_id": "9000000000000000115",
+     "state": "active",
+     "obfuscated_buyer_id": "(removed)"
+    },
+    "expires_at": "2026-10-05T08:11:21.989455Z",
+    "min_next_bid": 58500
+   }
+  }
+ ],
+ "cursor": null
+}

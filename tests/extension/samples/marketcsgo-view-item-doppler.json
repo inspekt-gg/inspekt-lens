@@ -1,0 +1,81 @@
+{
+ "data": {
+  "viewItem": {
+   "asset": "50000000134",
+   "color": null,
+   "price": 1255.2,
+   "itemtype": "Knife",
+   "quality": "FN",
+   "popularity": 16,
+   "ctp": 0,
+   "source": "STEAM",
+   "seo": {
+    "category": "Knife",
+    "type": "Karambit",
+    "__typename": "SeoType"
+   },
+   "rarity": "Covert",
+   "rarity_ext": {
+    "id": "Covert",
+    "name": "Covert",
+    "__typename": "RarityExtraType"
+   },
+   "slot": "★",
+   "stattrak": false,
+   "stattrak_name": "★ StatTrak™ Karambit | Doppler (Factory New)",
+   "links": {
+    "view_3d": true,
+    "view_in_game": false,
+    "view_screenshot": true,
+    "view_refresh_image": false,
+    "view_on_fastcup": true,
+    "__typename": "ItemLinksType"
+   },
+   "stickers": null,
+   "charms": null,
+   "tags": null,
+   "type": [
+    "Knife"
+   ],
+   "currency": "USD",
+   "features": null,
+   "float": {
+    "paintindex": 420,
+    "paintseed": 373,
+    "paintwear": 0.02990783564746,
+    "screenshot": null,
+    "__typename": "ItemFloatType"
+   },
+   "id": "11000000101",
+   "my_item": false,
+   "my_order": null,
+   "my_notify": null,
+   "status": "ONLINE",
+   "image_512": "https://cdn2.csgo.com/item/image/width=512/phase3/%E2%98%85%20Karambit%20%7C%20Doppler%20%28Factory%20New%29.webp",
+   "market_hash_name": "★ Karambit | Doppler (Factory New)",
+   "market_name": "★ Karambit | Doppler (Factory New)",
+   "market_name_ext": {
+    "subtitle": "Doppler",
+    "title": "★ Karambit",
+    "__typename": "HashNameExtraType"
+   },
+   "quality_ext": {
+    "id": "Factory New",
+    "subtitle": "Factory New",
+    "title": "FN",
+    "__typename": "QualityExtraType"
+   },
+   "phase": "phase3",
+   "phase_short": "phase3",
+   "__typename": "ItemType",
+   "seller": {
+    "nick": null,
+    "avatar": null,
+    "chance_to_transfer": 100,
+    "steam_lvl": 10,
+    "profile": null,
+    "hidden": true
+   }
+  }
+ }
+}

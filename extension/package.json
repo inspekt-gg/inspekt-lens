@@ -1,0 +1,6 @@
+{
+  "name": "inspekt-lens-extension",
+  "private": true,
+  "type": "module",
+  "description": "Not an npm package and never installed. This file exists so Node reads extension/lib/*.js as ES modules in tests/extension without a warning. Chrome ignores it."
+}

@@ -1,0 +1,40 @@
+# Changelog
+
+Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4.
+
+## 1.1.0 - 2026-12-10
+
+- The 3D view opens without a key, up to a daily limit.
+- Lens works on Steam inventory pages. A selected item gets 3D and HQ buttons. With a key, each CS2 item's picture becomes a render.
+- New site access: `https://steamcommunity.com/*`. The scripts run only on inventory pages.
+
+## 1.0.6 - 2026-12-07
+
+- On tradeit.gg, the card of a single item shows its fade percentage, or a Case Hardened knife's blue share, and a float grade.
+- Compare shows the same figures in each caption and sorts by fade and blue.
+- In Compare, a click on a picture opens the item in 3D, and the tick box picks it.
+
+## 1.0.5 - 2026-11-30
+
+- When the server refuses a key because the account has no plan or its trial has ended, each window says so and names `inspekt.gg/dashboard#plan`.
+
+## 1.0.4 - 2026-11-23
+
+- Connect to inspekt.gg: the dashboard gives Lens your key in one click. A new script runs on `https://inspekt.gg/dashboard*`.
+- The 3D window's token lasts 10 minutes. It lasted an hour.
+- The popup keeps each tab's render timing after the browser stops the background page.
+
+## 1.0.2 - 2026-10-20
+
+- Saving a key turns on Render grid pictures, unless you switched it off before.
+
+## 1.0.1 - 2026-10-18
+
+- The DMarket button works again.
+- CSFloat StatTrak items no longer show a placeholder kill count.
+- Buttons fit on small listing cards.
+- When the renderer does not answer, Lens keeps the site's picture and tries again.
+
+## 1.0.0 - 2026-10-12
+
+- First release, for CSFloat, tradeit.gg, DMarket and Market.CSGO.

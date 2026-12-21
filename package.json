@@ -1,0 +1,24 @@
+{
+  "name": "inspekt-lens",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Inspekt Lens, the inspekt.gg browser extension for CS2 items: source, build and package check.",
+  "license": "MIT",
+  "author": "Inspekt",
+  "homepage": "https://inspekt.gg/docs/extension",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/inspekt-gg/inspekt-lens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/inspekt-gg/inspekt-lens/issues"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "build": "node tools/extension-build.js",
+    "test": "node tests/run.js",
+    "verify": "node tools/verify.js"
+  }
+}
