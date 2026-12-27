@@ -1,6 +1,12 @@
 # Changelog
 
-Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4. 1.2.0 is not in the stores yet, and its date is that of this source.
+Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4. 1.3.0 is in the review of the stores, and its date is that of this source.
+
+## 1.3.0 - 2026-12-27
+
+- Lens works in Steam trade offers. Point at a CS2 item on either side of an offer and press 3D. It works without a key, up to the daily limit.
+- Steam's pictures stay as they are on that page.
+- No new site access. The trade offer pages are inside the access to `https://steamcommunity.com/*` that 1.1.0 has.
 
 ## 1.2.0 - 2026-12-21
 

@@ -168,7 +168,7 @@ async function startRuntime({ doc, settings, dpr = 1, href = 'https://tradeit.gg
     MutationObserver: class { constructor(fn) { onMutation = fn; } observe() {} disconnect() {} takeRecords() { return []; } },
     NodeFilter: { SHOW_TEXT: 4 },
     CustomEvent: class { constructor(type) { this.type = type; } },
-    getComputedStyle: () => ({ position: 'static', marginRight: '0px' }),
+    getComputedStyle: (el) => ({ position: el?.position ?? 'static', marginRight: '0px' }),
     setTimeout: (fn) => { const id = ++timerSeq; timers.set(id, fn); return id; },
     clearTimeout: (id) => { timers.delete(id); },
   });

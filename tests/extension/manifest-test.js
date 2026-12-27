@@ -23,7 +23,7 @@ function main() {
   try { m = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8')); } catch (err) { console.log(`  ${err.message}`); }
   ok('manifest.json is valid JSON', m);
   if (!m) return;
-  check('Manifest V3, named Inspekt Lens at version 1.2.0', [m.manifest_version, m.name, m.version], [3, 'Inspekt Lens', '1.2.0']);
+  check('Manifest V3, named Inspekt Lens at version 1.3.0', [m.manifest_version, m.name, m.version], [3, 'Inspekt Lens', '1.3.0']);
   ok('a description of 132 characters or fewer (the Chrome Web Store limit) that does not call it a local build', typeof m.description === 'string' && m.description.length <= 132 && !/local|never published/i.test(m.description));
   check('a module service worker', [m.background?.service_worker, m.background?.type], ['background.js', 'module']);
   check('  and the same file as background.scripts, for Firefox (Chrome 121 and later ignores scripts beside a service worker)', m.background?.scripts, ['background.js']);
@@ -41,7 +41,7 @@ function main() {
 
   console.log('\n2. the files it names');
   const named = new Set([m.background.service_worker, ...(m.background.scripts ?? []), m.action?.default_popup, ...Object.values(m.icons ?? {}), ...Object.values(m.action?.default_icon ?? {})]);
-  for (const cs of m.content_scripts ?? []) for (const js of cs.js ?? []) named.add(js);
+  for (const cs of m.content_scripts ?? []) for (const f of [...(cs.js ?? []), ...(cs.css ?? [])]) named.add(f);
   for (const w of m.web_accessible_resources ?? []) for (const r of w.resources ?? []) named.add(r);
   for (const f of named) ok(`${f} exists`, f && fs.existsSync(path.join(EXT, f)));
   const popup = fs.readFileSync(path.join(EXT, 'popup.html'), 'utf8');
@@ -94,9 +94,11 @@ function main() {
   check('content/frame-host.html and .js: one web_accessible_resources entry of their own, for https://steamcommunity.com/* alone',
     hosts.map((w) => [w.resources, w.matches]), [[['content/frame-host.html', 'content/frame-host.js'], ['https://steamcommunity.com/*']]]);
   const steamScripts = (m.content_scripts ?? []).filter((cs) => cs.js.includes('sites/steam.js') || (cs.js.includes('content/isolated.js') && cs.matches.some((p) => p.includes('steamcommunity.'))));
-  check('Steam: both halves run on the inventory pages, and the isolated one on CS2 market listing pages, and nowhere else',
-    steamScripts.map((cs) => cs.matches), [...[0, 1].map(() => ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*']),
+  check('Steam: both halves run on the inventory and trade offer pages, and the isolated one on CS2 market listing pages, and nowhere else',
+    steamScripts.map((cs) => cs.matches), [...[0, 1].map(() => ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*', 'https://steamcommunity.com/tradeoffer/*']),
       ['https://steamcommunity.com/market/listings/730/*']]);
+  check('  one stylesheet, content/tile-corner.css, with the isolated half on the inventory and trade offer pages',
+    m.content_scripts.filter((cs) => cs.css).map((cs) => [cs.css, cs.js, cs.matches]), [[['content/tile-corner.css'], ['content/isolated.js'], steamScripts[0].matches]]);
   const connects = (m.content_scripts ?? []).filter((cs) => cs.js.includes('content/connect.js'));
   check('content/connect.js: one entry, the top frame of inspekt.gg/dashboard only, isolated, at document_idle',
     connects.map((cs) => [cs.matches, cs.js, cs.all_frames ?? false, cs.run_at, cs.world ?? 'ISOLATED']),

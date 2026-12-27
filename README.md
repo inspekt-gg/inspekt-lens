@@ -1,8 +1,8 @@
 # Inspekt Lens
 
-Inspekt Lens is a browser extension that opens CS2 items in 3D on CSFloat, tradeit.gg, DMarket, Market.CSGO, the Steam Community Market and Steam inventory pages. With a key from [inspekt.gg](https://inspekt.gg) it also shows a render of each item in place of the site's picture and compares up to 12 listings side by side. This repository holds the source of version 1.2.0, the build, and a script that compares your installed copy with it.
+Inspekt Lens is a browser extension that opens CS2 items in 3D on CSFloat, tradeit.gg, DMarket, Market.CSGO, the Steam Community Market, Steam inventory pages and Steam trade offers. With a key from [inspekt.gg](https://inspekt.gg) it also shows a render of each item in place of the site's picture and compares up to 12 listings side by side. This repository holds the source of version 1.3.0, the build, and a script that compares your installed copy with it.
 
-On 21 December 2026 the stores serve 1.1.0. They serve 1.2.0 after it passes their reviews. The source of 1.1.0 is at the tag `v1.1.0`.
+Each store serves 1.3.0 after its own review, so your copy can be an earlier version. The sources of those are at the tags `v1.1.0` and `v1.2.0`.
 
 ## Install
 
@@ -14,12 +14,12 @@ How to use it: [inspekt.gg/docs/extension](https://inspekt.gg/docs/extension).
 
 ## What Lens can and cannot do
 
-These answers describe the code of version 1.2.0.
+These answers describe the code of version 1.3.0.
 
 | Can Lens | Answer |
 | --- | --- |
 | read your cookies or your Steam session? | No. No code reads them, and [`"permissions"`](extension/manifest.json#L25) asks for `storage` only. |
-| send a trade, accept an offer, or buy or sell an item? | No. It has no code for any of these, and it does not run on trade offer pages. |
+| send a trade, accept an offer, or buy or sell an item? | No. It has no code for any of these. On a trade offer page it adds a 3D button to the CS2 items and leaves the offer and Steam's own buttons alone. |
 | change your inventory? | No. It changes the pictures on your screen. |
 | call Steam? | It sends no request to Steam. It reads the answers to the requests the page makes, and on a market page the listings the page came with. When Lens puts Steam's picture back, the browser can load that picture again. |
 | load code from the network? | Partly. The extension runs only its own files. The 3D window is a frame of `https://inspekt.gg/embed`. The scripts of that page come from inspekt.gg, are not in this repository, and can change without an update of Lens. The browser keeps the frame from reading the page around it. |
@@ -29,13 +29,20 @@ These answers describe the code of version 1.2.0.
 
 ### On Steam
 
-Lens runs on three addresses: [`https://steamcommunity.com/id/*/inventory*`](extension/manifest.json#L147), [`https://steamcommunity.com/profiles/*/inventory*`](extension/manifest.json#L148) and [`https://steamcommunity.com/market/listings/730/*`](extension/manifest.json#L170). On all three it passes the page's own requests on unchanged, in [`window.fetch = function fetch(input, init)`](extension/content/main-tap.js#L73) and [`XHR.prototype.send = function ()`](extension/content/main-tap.js#L104).
+Lens runs on four addresses: [`https://steamcommunity.com/id/*/inventory*`](extension/manifest.json#L147), [`https://steamcommunity.com/profiles/*/inventory*`](extension/manifest.json#L148), [`https://steamcommunity.com/tradeoffer/*`](extension/manifest.json#L149) and [`https://steamcommunity.com/market/listings/730/*`](extension/manifest.json#L175). On all four it passes the page's own requests on unchanged, in [`window.fetch = function fetch(input, init)`](extension/content/main-tap.js#L73) and [`XHR.prototype.send = function ()`](extension/content/main-tap.js#L104).
 
 On an inventory page it:
 
-1. reads the one answer that [`INVENTORY.test(url.pathname)`](extension/sites/steam.js#L118) picks: the inventory list
-2. takes each item's name, picture address, pattern, wear, name tag, asset id and inspect link in [`function parse(json)`](extension/sites/steam.js#L77)
+1. reads the one answer that [`INVENTORY.test(url.pathname)`](extension/sites/steam.js#L97) picks: the inventory list
+2. takes each item's name, picture address, pattern, wear, name tag, asset id and inspect link in [`function parse(json)`](extension/sites/steam.js#L127)
 3. adds its buttons to the panel of the item you click, and with a key replaces item pictures in [`el.setAttribute('src', dataUrl)`](extension/content/swap.js#L86)
+4. opens the 3D window over the page when you click its button
+
+On a trade offer page, received or new, it:
+
+1. reads the two answers that [`function isInventoryAnswer(url)`](extension/sites/steam.js#L96) picks: your CS2 inventory and the other trader's
+2. takes each item's name, picture address, pattern, wear, name tag, asset id and inspect link in [`function rawItem(assetid, description, properties)`](extension/sites/steam.js#L101)
+3. adds a 3D button to each CS2 item, and keeps Steam's pictures, with a key too
 4. opens the 3D window over the page when you click its button
 
 On a CS2 listing page of the Community Market it:
@@ -55,7 +62,7 @@ On a CS2 listing page of the Community Market it:
 | [`fetch(url`](extension/background.js#L442) | With a key, for each render | Your key, and the item's parameters or its inspect link. An inspect link holds the item's Steam asset id. |
 | [`f.setAttribute('src', url)`](extension/content/modal.js#L451) | You open an item in 3D | The item's parameters, the site's address such as `https://steamcommunity.com`, and a pass that lasts 10 minutes |
 
-Before a render request, [`url.startsWith(STILL_PREFIX)`](extension/background.js#L440) refuses every address outside `https://inspekt.gg/api/still`. The three requests leave cookies out ([`credentials: 'omit'`](extension/background.js#L445)). None of the four holds your Steam account id or your profile address. inspekt.gg sees your network address, as every website does.
+Before a render request, [`url.startsWith(STILL_PREFIX)`](extension/background.js#L440) refuses every address outside `https://inspekt.gg/api/still`. The three requests leave cookies out ([`credentials: 'omit'`](extension/background.js#L445)). None of the four holds your Steam account id, your profile address or the id of a trade offer. inspekt.gg sees your network address, as every website does.
 
 ### What to know
 
@@ -67,9 +74,9 @@ Before a render request, [`url.startsWith(STILL_PREFIX)`](extension/background.j
 
 Browsers use one fixed sentence for access to a site. Lens reads the item data on the pages it runs on, and changes those pages by adding buttons and pictures.
 
-Version 1.2.0 asks for the same access as 1.1.0. The market pages on Steam are inside it.
+Version 1.3.0 asks for the same access as 1.1.0 and 1.2.0. The trade offer pages on Steam are inside it.
 
-The access is wider than what the code does. The manifest names all of [`https://steamcommunity.com/*`](extension/manifest.json#L37), and the scripts run only on the three addresses above. An extension with this access could read more of those pages, so check the code, and check that your copy is this code.
+The access is wider than what the code does. The manifest names all of [`https://steamcommunity.com/*`](extension/manifest.json#L37), and the scripts run only on the four addresses above. An extension with this access could read more of those pages, so check the code, and check that your copy is this code.
 
 ## Check your installed copy
 
@@ -81,7 +88,7 @@ cd inspekt-lens
 node tools/verify.js "<your copy>"
 ```
 
-For a 1.1.0 copy, run `git checkout v1.1.0` before the script. The browser's extension page shows your version.
+For an earlier copy, check out its tag before the script, as in `git checkout v1.2.0`. The browser's extension page shows your version.
 
 | Browser | Your copy |
 | --- | --- |
@@ -113,11 +120,11 @@ node tools/extension-build.js
 
 It writes two store packages and the same two unpacked in `dist/`. The files go in as they are, with no minifier and no bundler. The manifest loses the keys the other browser uses.
 
-sha256 of version 1.2.0, the same with Node 20, 22 and 24 on x64:
+sha256 of version 1.3.0, the same with Node 20, 22 and 24 on x64:
 
 ```
-344b99ca9bcf469bb468de54298610f854cb2899978d97de6c25e81e2425e8c3  inspekt-lens-chrome-1.2.0.zip
-7f3ec656dc8481ad0c987e4092ed9734fe21a8d9ec53eb0e0ae44f1a6c06002b  inspekt-lens-firefox-1.2.0.zip
+0f950a108b013820758c86c7c933807b90f247c5ab900c00064ae4d9af79fbf7  inspekt-lens-chrome-1.3.0.zip
+1678b68e45fd6b74d63b5cdb1307ec5c5a8c44269533d1bd2379c646dfefe30b  inspekt-lens-firefox-1.3.0.zip
 ```
 
 These are the files for the stores. Edge gets the Chrome one. Each store signs its package again, so the sum of a store download differs. Use `tools/verify.js` for those.

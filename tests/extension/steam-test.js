@@ -35,8 +35,8 @@ async function main() {
     [mm('https://steamcommunity.com/inventory/1/440/2'), mm('https://steamcommunity.com/inventory/1/730/2', 'POST'), mm('https://evil.example/inventory/1/730/2'), mm('https://steamcommunity.com/inventory/1/730/2/x')], [false, false, false, false]);
   check('pages: /id/<name>/inventory and /profiles/<id>/inventory, with or without the slash',
     ['/id/someone/inventory/', '/id/someone/inventory', '/profiles/1/inventory/'].map((p) => steam.pages(u(`https://steamcommunity.com${p}`))), [true, true, true]);
-  check('  not a profile, its inventory history, the market or a trade offer',
-    ['/id/someone', '/id/someone/inventoryhistory/', '/market/', '/tradeoffer/new/'].map((p) => steam.pages(u(`https://steamcommunity.com${p}`))), [false, false, false, false]);
+  check('  not a profile, its inventory history, the market or a profile\'s list of trade offers',
+    ['/id/someone', '/id/someone/inventoryhistory/', '/market/', '/id/someone/tradeoffers/'].map((p) => steam.pages(u(`https://steamcommunity.com${p}`))), [false, false, false, false]);
   check('  no Compare', typeof steam.comparePages, 'undefined');
   check('  and frameFallback names the extension page', steam.frameFallback, 'extension-page');
 

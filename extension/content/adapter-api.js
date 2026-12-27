@@ -131,9 +131,18 @@
 //                            pill, compact, sits at that line's right end,
 //                            and the line gives up the pill's width on its
 //                            right so its text never runs under the pill.
+//                            'corner': the short pill sits absolute in
+//                            linkMount's top right corner while the pointer or
+//                            the focus is in it (content/tile-corner.css). For
+//                            a tile the site drags: nothing of the site's is
+//                            written to, so with no positioned box within two
+//                            parents the tile gets no pill, and the pill lets
+//                            the end of a drag through.
 //                            'none': the card takes no pill, only the render
 //                            (a Steam inventory tile: the item's panel has
 //                            the controls).
+//                 render     optional: false keeps the site's own picture
+//                            whatever the settings are (a Steam trade offer)
 //                 pickMount  optional: what Compare's pick frame covers, where
 //                            the picture's parent must not be made relative
 //                            (a row of Steam's list view)

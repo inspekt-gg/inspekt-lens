@@ -69,6 +69,7 @@
   // The events a card's own handlers listen for. Stopped at the pill so that
   // clicking it opens the 3D view and does not also open the listing.
   const STOP_EVENTS = ['click', 'auxclick', 'dblclick', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown'];
+  const RELEASE_EVENTS = ['mouseup', 'pointerup', 'touchend'];
   // The pill: the brand mark and INSPEKT 3D, near-black glass with a hairline,
   // the site's 3 px corner, and the accent on hover and focus. On a card while
   // the grid renders, the mark's facet pulses while the render is on its way
@@ -396,7 +397,7 @@
     const res = resolved.get(id);
     if (!res || !res.catalogId) return;
     let shown = null;
-    for (const r of set) if (r.visible && !r.contested && r.picture?.isConnected) { shown = r; break; }
+    for (const r of set) if (r.visible && r.takesRender && !r.contested && r.picture?.isConnected) { shown = r; break; }
     const prev = wanted.get(id);
     if (prev === undefined) {
       if (!shown) return;
@@ -440,7 +441,8 @@
   }
 
   // overlay: absolute in a picture's top-left corner; inline: after a
-  // line's text; line-end: absolute at the right end of a text line, compact.
+  // line's text; line-end: absolute at the right end of a text line, compact;
+  // corner: absolute in a tile's top right corner, shown by content/tile-corner.css.
   // An item's own view takes its controls in one box (scanDetail).
   const BOX_TAG = 'inspekt-lens-controls';
   const BOX_STYLE = 'all: initial; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; align-self: center; margin: 0 0 0 8px; line-height: 0;';
@@ -448,6 +450,7 @@
     overlay: 'all: initial; position: absolute; top: 6px; left: 6px; z-index: 3; display: block; line-height: 0;',
     inline: 'all: initial; display: inline-block; vertical-align: middle; align-self: center; margin: 0 0 0 8px; line-height: 0;',
     'line-end': 'all: initial; position: absolute; top: 0; right: 0; z-index: 3; display: block; line-height: 0;',
+    corner: 'all: initial; position: absolute; top: 1px; inset-inline-end: 1px; z-index: 21; display: block; line-height: 0;',
   };
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -487,9 +490,11 @@
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     // Compact on a card, where it shares a corner or a line with the site's text.
-    if (placement !== 'inline') a.className = 'compact';
+    if (placement !== 'inline') a.className = labelClass(placement === 'corner');
+    if (placement === 'corner') a.draggable = false;
     root.append(style, a);
-    for (const t of STOP_EVENTS) host.addEventListener(t, stop);
+    // Steam ends a tile's drag on a release event that reaches the document.
+    for (const t of STOP_EVENTS) if (placement !== 'corner' || !RELEASE_EVENTS.includes(t)) host.addEventListener(t, stop);
     const pill = { host, a, ext, url, note: note ?? null, placement, listingId, state: '', reason: '' };
     // A plain left click opens the window; any other click is the link's own.
     a.addEventListener('click', (e) => {
@@ -614,6 +619,9 @@
     ? r.pill.host.parentNode === r.linkMount.parentElement && r.pill.host.previousSibling === r.linkMount
     : r.pill.host.parentNode === r.linkMount);
 
+  const cornerBox = (tile) => [tile, tile.parentElement, tile.parentElement?.parentElement]
+    .find((el) => el && getComputedStyle(el).position !== 'static') ?? null;
+
   function ensurePill(r, res) {
     const mount = r.linkMount;
     const url = res.studioUrl;
@@ -633,7 +641,7 @@
     // has to be a containing block. A static one is made relative, and its
     // style attribute is put back when the pill goes. An inline pill follows
     // the mount's text and needs nothing.
-    const box = placement === 'line-end' ? mount.parentElement : mount;
+    const box = placement === 'line-end' ? mount.parentElement : placement === 'corner' ? cornerBox(mount) : mount;
     if (!box) return;
     if (placement !== 'inline' && getComputedStyle(box).position === 'static') {
       r.mountStyle = { el: box, style: box.getAttribute('style') };
@@ -1162,7 +1170,8 @@
         r.contested = false;
       }
       r.linkMount = isEl(f.linkMount) ? f.linkMount : (f.picture.parentElement || f.card);
-      r.linkPlacement = ['inline', 'line-end', 'none'].includes(f.linkPlacement) ? f.linkPlacement : 'overlay';
+      r.linkPlacement = ['inline', 'line-end', 'corner', 'none'].includes(f.linkPlacement) ? f.linkPlacement : 'overlay';
+      r.takesRender = f.render !== false;
       r.pickMount = isEl(f.pickMount) ? f.pickMount : null;
       r.stacked = f.stacked === true;
       r.avoid = Array.isArray(f.avoid) ? f.avoid.filter(isEl) : null;

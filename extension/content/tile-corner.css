@@ -1,0 +1,17 @@
+.item > inspekt-lens-3d {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.item:hover > inspekt-lens-3d,
+.item > inspekt-lens-3d:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+@media (hover: none) {
+  .item > inspekt-lens-3d {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}

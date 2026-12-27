@@ -19,7 +19,7 @@ const MARKETS = [
   'https://csfloat.com/*', 'https://*.csfloat.com/*', 'https://tradeit.gg/*', 'https://*.tradeit.gg/*',
   'https://dmarket.com/*', 'https://www.dmarket.com/*', 'https://market.csgo.com/*',
 ];
-const STEAM_PAGES = ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*', 'https://steamcommunity.com/market/listings/730/*'];
+const STEAM_PAGES = ['https://steamcommunity.com/id/*/inventory*', 'https://steamcommunity.com/profiles/*/inventory*', 'https://steamcommunity.com/tradeoffer/*', 'https://steamcommunity.com/market/listings/730/*'];
 
 function manifestChecks() {
   console.log('\n1. what the manifest asks for');
@@ -31,8 +31,13 @@ function manifestChecks() {
     'permissions', 'host_permissions', 'background', 'action', 'content_scripts', 'web_accessible_resources']), []);
   check('the one permission is storage', m.permissions, ['storage']);
   check('host access: inspekt.gg, the four markets and steamcommunity.com', extra(m.host_permissions, [INSPEKT, ...MARKETS, 'https://steamcommunity.com/*']), []);
+  const GRANTED_HOSTS = [INSPEKT, 'https://csfloat.com/*', 'https://*.csfloat.com/*', 'https://tradeit.gg/*', 'https://*.tradeit.gg/*', 'https://dmarket.com/*', 'https://www.dmarket.com/*', 'https://market.csgo.com/*', 'https://steamcommunity.com/*'];
+  check('  exactly this list, and nothing optional: a longer one makes the browser ask every user again',
+    [m.host_permissions, m.optional_permissions, m.optional_host_permissions], [GRANTED_HOSTS, undefined, undefined]);
+  const hostOf = (pattern) => pattern.replace(/^(https:\/\/[^/]+)\/.*$/, '$1/*');
+  check('  every page a script runs on is inside that access', extra(m.content_scripts.flatMap((c) => c.matches.map(hostOf)), m.host_permissions), []);
   const scripts = m.content_scripts.flatMap((c) => c.matches);
-  check('scripts run on the four markets, on Steam inventory and CS2 market listing pages and on two pages of inspekt.gg',
+  check('scripts run on the four markets, on Steam inventory, trade offer and CS2 market listing pages and on two pages of inspekt.gg',
     extra(scripts, [...MARKETS, ...STEAM_PAGES, 'https://inspekt.gg/embed*', 'https://inspekt.gg/dashboard*']), []);
   check('  on Steam, on those pages alone', unique(scripts.filter((p) => p.includes('steamcommunity'))), [...STEAM_PAGES].sort());
   check('extension files are readable from the same markets and steamcommunity.com',
@@ -88,7 +93,10 @@ function addressChecks() {
 function accountChecks() {
   console.log('\n4. the account');
   check('no cookie, no site storage', found(/(document\.cookie|cookieStore|chrome\.cookies|browser\.cookies|\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b)/g), []);
-  check('no Steam session id, trade, sell, buy or login address', found(/(g_sessionID|sessionid|steamLogin|g_steamID|tradeoffer|sellitem|buylisting|\/login|partnerinventory|oauth_token|webapi_token)/gi), []);
+  check('no Steam session id, partner, token, sell, buy or login address', found(/(g_sessionID|sessionid|steamLogin|g_steamID|partner_steamid|trade_offer_access_token|sellitem|buylisting|\/login|oauth_token|webapi_token)/gi), []);
+  check('  Steam\'s trade offers: the path of its pages and the path of the one answer it reads there', found(/\/\^(.*(?:tradeoffer|partnerinventory).*)\/;/gi),
+    ['sites/steam.js: \\/tradeoffer\\/(?:new|\\d+)\\/?$', 'sites/steam.js: \\/tradeoffer\\/(?:new|\\d+)\\/partnerinventory\\/?$']);
+  check('    and nowhere else, so nothing accepts, declines, sends or confirms an offer', found(/(tradeoffer|partnerinventory)/gi), ['sites/steam.js: tradeoffer', 'sites/steam.js: tradeoffer', 'sites/steam.js: partnerinventory']);
   check('  Steam\'s market: the start of its pages\' paths, and the path of the one answer it reads', found(/(market\/\w*)/gi), ['content/isolated.js: market/', 'sites/steam-market.js: market/actions']);
   check('no code built from text, and no HTML written from text',
     found(/(\beval\s*\(|new Function|\bFunction\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|DOMParser|setTimeout\(\s*['"`])/g), []);

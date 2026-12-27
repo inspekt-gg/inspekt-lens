@@ -1,6 +1,6 @@
 {
   "name": "inspekt-lens",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Inspekt Lens, the inspekt.gg browser extension for CS2 items: source, build and package check.",
   "license": "MIT",
