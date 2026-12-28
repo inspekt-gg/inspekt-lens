@@ -37,6 +37,9 @@
 //   5xx, network      the whole queue backs off, 5 s doubling to 120 s, or
 //                     Retry-After when that is longer; the job retries up to
 //                     maxAttempts and then fails
+//   429 ip_daily_limit with no key: today's free pictures are used. The queue
+//                     asks for no more until Retry-After, which is the next
+//                     00:00 UTC, and what waits is given back with that reason
 //   401, 402, 403     the queue stops and keeps the status and code for the
 //                     popup, until resume(), a new key, or the toggle going
 //                     off and on
@@ -149,6 +152,8 @@ export function classifyResponse(res, nowMs) {
 }
 
 const noop = () => {};
+const DAY_MS = 24 * 60 * 60 * 1000;
+const untilUtcDay = (now) => DAY_MS - (now % DAY_MS);
 
 export class RenderQueue {
   /**
@@ -188,18 +193,24 @@ export class RenderQueue {
     this.counts = { done: 0, fromCache: 0, failed: 0, cancelled: 0, counted: 0 };
     this.stopped = null; // { status, code } after 401/402/403
     this.pausedUntil = 0;
+    this.dayUsedUntil = 0;
     this.lastError = null;
     this.serverFailures = 0;
     this.wake = null;
     this.wakeAt = 0;
   }
 
+  get mayAsk() { return this.keyState === 'ok' || this.keyState === 'none'; }
+
+  get dayUsed() { return this.keyState === 'none' && this.now() < this.dayUsedUntil; }
+
   // ---- what the popup reads --------------------------------------------------
   get state() {
     // A stop or a pause is reported with the grid off too: see the note at the top.
-    if (!this.enabled && !this.stopped && !(this.now() < this.pausedUntil)) return 'off';
-    if (this.keyState !== 'ok') return this.keyState === 'none' ? 'no_key' : 'bad_key';
+    if (!this.enabled && (this.keyState === 'none' || (!this.stopped && !(this.now() < this.pausedUntil)))) return 'off';
+    if (!this.mayAsk) return 'bad_key';
     if (this.stopped) return 'stopped';
+    if (this.dayUsed) return 'day_used';
     if (this.now() < this.pausedUntil) return 'paused';
     if (this.session >= this.opt.sessionCap) return 'capped';
     return 'running';
@@ -234,14 +245,19 @@ export class RenderQueue {
   emit() { this.onChange(this.snapshot()); }
 
   // ---- switches ----------------------------------------------------------------
-  setEnabled(on) {
+  setEnabled(on, reason = null) {
     on = !!on;
     if (on === this.enabled) return;
     this.enabled = on;
     if (!on) {
       // The grid's jobs go; a picture a person asked for (always) stays.
       // cancel() forgets each job's subscribers with it.
-      for (const job of [...this.jobs.values()]) if (!job.always) this.cancel(job, false);
+      for (const job of [...this.jobs.values()]) {
+        if (job.always) continue;
+        const subIds = [...job.subs.keys()];
+        this.cancel(job, false);
+        if (reason) this.failFn(job.url, reason, subIds);
+      }
     } else {
       // Off and on again is how the owner retries after a refusal.
       this.stopped = null;
@@ -250,11 +266,11 @@ export class RenderQueue {
     this.pump();
   }
 
-  /** 'ok' for a secret key; 'none', 'publishable', 'token' or 'invalid' otherwise. */
+  /** 'ok' for a secret key, 'none' for no key (the grid asks on the free pass); 'publishable', 'token' or 'invalid' ask for nothing. */
   setKeyState(state) {
     if (state === this.keyState) return;
     this.keyState = state;
-    if (state === 'ok') { this.stopped = null; this.lastError = null; }
+    if (state === 'ok') { this.stopped = null; this.lastError = null; this.dayUsedUntil = 0; }
     this.pump();
   }
 
@@ -278,14 +294,16 @@ export class RenderQueue {
   }
 
   /**
-   * Why a picture a person asks for now would not be sent, or null: the stop a
-   * 401, 402 or 403 left ({ status, code }), the session cap
+   * Why a picture a person asks for now would not be sent, or null: no key
+   * ({ status: 0, code: 'no_key' }), the stop a 401, 402 or 403 left
+   * ({ status, code }), the session cap
    * ({ status: 0, code: 'session_cap' }), or a pause for the month's quota
    * ({ status: 429, code: 'quota_exceeded' }), which lasts until the billing
    * period resets. A pause for the burst limit or a 5xx is not here: it ends by
    * itself within seconds.
    */
   blocked() {
+    if (this.keyState === 'none') return { status: 0, code: 'no_key' };
     if (this.stopped) return this.stopped;
     if (this.session >= this.opt.sessionCap) return { status: 0, code: 'session_cap' };
     if (this.lastError?.code === 'quota_exceeded' && this.now() < this.pausedUntil) return this.lastError;
@@ -384,7 +402,7 @@ export class RenderQueue {
 
   // ---- the loop ----------------------------------------------------------------------
   pump() {
-    if (this.keyState !== 'ok') { this.emit(); return; }
+    if (!this.mayAsk) { this.emit(); return; }
     // With the grid toggle off, the only jobs left are pictures a person asked
     // for (setEnabled cancelled the rest and want() takes no other), so the
     // loop below runs for them alone, and with none there is nothing to do.
@@ -393,8 +411,8 @@ export class RenderQueue {
     // network is paused, stopped or capped too.
     for (const job of this.jobs.values()) if (job.state === 'new') this.checkCache(job);
     const now = this.now();
-    if (!this.stopped && now >= this.pausedUntil) {
-      const ready = [...this.jobs.values()].filter((j) => j.state === 'queued' && j.notBefore <= now && hasVisible(j));
+    if (!this.stopped && !this.dayUsed && now >= this.pausedUntil) {
+      const ready = [...this.jobs.values()].filter((j) => j.state === 'queued' && j.notBefore <= now && hasVisible(j) && !(j.always && this.keyState === 'none'));
       // The grid lane first, most recently seen card first, on its own
       // concurrency; then the compare lane, in its own order, only when no grid
       // job is left waiting (see "THE COMPARE LANE" at the top). With no
@@ -407,6 +425,7 @@ export class RenderQueue {
       }
     }
     this.failWaitingAlways();
+    this.giveBackForToday();
     this.scheduleWake();
     this.emit();
   }
@@ -432,6 +451,12 @@ export class RenderQueue {
     for (const job of [...this.jobs.values()]) {
       if (job.always && job.state === 'queued') this.failJob(job, reason);
     }
+  }
+
+  giveBackForToday() {
+    if (!this.dayUsed) return;
+    const reason = { status: 429, code: 'ip_daily_limit', until: this.dayUsedUntil };
+    for (const job of [...this.jobs.values()]) if (job.state === 'queued') this.giveBack(job, reason);
   }
 
   checkCache(job) {
@@ -508,6 +533,10 @@ export class RenderQueue {
       }
       case 'rate':
         job.state = 'queued';
+        if (c.code === 'ip_daily_limit' && this.keyState === 'none') {
+          this.dayUsedUntil = now + (c.retryAfterMs ?? untilUtcDay(now));
+          break;
+        }
         // A compare tile's 429 that is not the quota pauses the compare lane
         // alone (see "THE COMPARE LANE" at the top).
         if (laneOf(job) === 'compare' && c.code !== 'quota_exceeded') {
@@ -552,6 +581,10 @@ export class RenderQueue {
 
   failJob(job, reason) {
     this.counts.failed++;
+    this.giveBack(job, reason);
+  }
+
+  giveBack(job, reason) {
     const subIds = [...job.subs.keys()];
     this.forget(job);
     this.failFn(job.url, reason, subIds);

@@ -11,7 +11,7 @@
 
 import { EXTENSION_ONLY_TEXT, PLAN_REQUIRED_STOPPED_TEXT, POSITION_DEFAULT, POSITION_KEY, POSITION_LABEL, lensRateText, readStoredPosition, writeStoredPosition } from './lib/compare.js';
 import { ORIGIN } from './lib/params.js';
-import { CONCURRENCY_MAX, SECRET_KEY_TEXT, SESSION_CAP_MAX, SETTINGS_KEYS, VIEW3D_OPENS, keyKind, keySavePatch, readSettings } from './lib/settings.js';
+import { CONCURRENCY_MAX, FREE_PICTURES_PER_DAY, SECRET_KEY_TEXT, SESSION_CAP_MAX, SETTINGS_KEYS, VIEW3D_OPENS, gridOn, gridPatch, keyKind, keySavePatch, readSettings } from './lib/settings.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -27,13 +27,14 @@ let position = POSITION_DEFAULT; // where Compare floats on the page; storage.sy
 // pasted or stored before 10 October, is refused with the same sentence.
 const KEY_WARNINGS = { publishable: SECRET_KEY_TEXT, token: SECRET_KEY_TEXT, invalid: SECRET_KEY_TEXT };
 const SECRET_MODE_TEXT = 'Secret key: pictures load in the background and are kept on this machine for 24 hours.';
+const FREE_TEXT = `${FREE_PICTURES_PER_DAY} free pictures a day without a key.`;
+const FREE_USED_TEXT = `Today's ${FREE_PICTURES_PER_DAY} free pictures are used. They restart at 00:00 UTC. Lens has 5,000 a month for $5.`;
 const KEY_BADGES = { publishable: 'cs2pk', secret: 'cs2sk', token: 'token', invalid: 'invalid', none: 'none' };
 const opensRadios = () => [...document.querySelectorAll('input[name="view3dOpens"]')];
 const positionRadios = () => [...document.querySelectorAll('input[name="comparePosition"]')];
 
 // ---- settings --------------------------------------------------------------------
 function renderSettings() {
-  $('renderGrid').checked = settings.renderGrid;
   $('viewIn3d').checked = settings.viewIn3d;
   $('hqButton').checked = settings.hqButton;
   $('compareButton').checked = settings.compareButton;
@@ -77,9 +78,10 @@ function renderOpensNote() {
 function renderToggleNote() {
   const note = $('renderNote');
   const box = $('renderGrid');
+  box.checked = gridOn(settings, key.kind);
   if (key.kind === 'none') {
-    note.textContent = 'The 3D view is free. Grid renders, HQ and Compare come with Lens.';
-    box.disabled = !box.checked;
+    note.textContent = stats?.state === 'day_used' ? FREE_USED_TEXT : FREE_TEXT;
+    box.disabled = false;
   } else if (key.kind !== 'secret') {
     note.textContent = 'The key cannot render from the extension; see Render key below.';
     box.disabled = !box.checked;
@@ -91,7 +93,8 @@ function renderToggleNote() {
 
 const save = (patch) => chrome.storage.local.set(patch).catch(() => {});
 
-for (const name of ['renderGrid', 'viewIn3d', 'hqButton', 'compareButton']) {
+$('renderGrid').addEventListener('change', (e) => save(gridPatch(e.target.checked, key.kind)));
+for (const name of ['viewIn3d', 'hqButton', 'compareButton']) {
   $(name).addEventListener('change', (e) => save({ [name]: e.target.checked }));
 }
 for (const name of ['concurrency', 'compareConcurrency']) {
@@ -141,9 +144,13 @@ const errorText = (e) => (e ? [e.status || 'network', e.code].filter(Boolean).jo
 function stateText(s) {
   switch (s.state) {
     case 'off': return ['Rendering is off.', false];
-    case 'no_key': return ['No render key: the queue does nothing.', true];
     case 'bad_key': return ['The key is not a secret key: the queue does nothing.', true];
+    case 'day_used': return ['Paused until 00:00 UTC.', true];
     case 'stopped':
+      if (key.kind === 'none') {
+        return [s.error?.code === 'free_unavailable' ? 'The free pictures are switched off for now.'
+          : `Stopped: inspekt.gg refused the free pictures (${errorText(s.error)}). Press Retry now.`, true];
+      }
       if (s.error?.code === 'extension_only') return [EXTENSION_ONLY_TEXT, true];
       if (s.error?.code === 'key_unknown') return ['Stopped: this key was replaced or revoked. Press Connect to inspekt.gg to get the current one.', true];
       if (s.error?.code === 'plan_required') return [PLAN_REQUIRED_STOPPED_TEXT, true];
@@ -330,11 +337,11 @@ $('accessGrant').addEventListener('click', async () => {
   checkAccess();
   try { settings = readSettings(await chrome.storage.local.get(SETTINGS_KEYS)); } catch { /* defaults */ }
   position = await readStoredPosition(chrome.storage);
-  renderSettings();
   try {
     const { lensStats } = await chrome.storage.session.get('lensStats');
     if (lensStats) { stats = lensStats; if (lensStats.key) key = lensStats.key; }
   } catch { /* none yet */ }
+  renderSettings();
   // The tab this popup opened over, for its page's timing. Its id needs no
   // "tabs" permission.
   try { [{ id: tabId = null } = {}] = await chrome.tabs.query({ active: true, currentWindow: true }); } catch { /* none */ }

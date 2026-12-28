@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Inspekt Lens",
-  "version": "1.3.0",
-  "description": "Free 3D view of CS2 skins on Steam, CSFloat, tradeit.gg, DMarket and Market.CSGO. With a key: renders, HQ and Compare.",
+  "version": "1.4.0",
+  "description": "Free 3D view and 20 pictures a day of CS2 skins on Steam, CSFloat, tradeit.gg, DMarket and Market.CSGO. With a key: HQ, Compare.",
   "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {

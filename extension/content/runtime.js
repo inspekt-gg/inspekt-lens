@@ -40,7 +40,7 @@
 // A listing the catalog has no row for (a vanilla knife, a case, an agent, a
 // sticker) gets no pill and keeps its picture.
 //
-// The background makes every request with the secret key and sends the
+// The background makes every request, with the secret key or the free pass, and sends the
 // picture here as a data: URL; no message to this script carries the key.
 //
 // TIMING. For each page (reset on navigation, on a change of view and when
@@ -177,7 +177,7 @@
   const detailPics = new Map();
   const detailImages = new Map(); // listingId -> picture, while a view shows it
   const detailWanted = new Set(); // listingIds asked for and not answered
-  const detailFailed = new Set(); // listingIds the queue gave up on
+  const detailFailed = new Map(); // listingId the queue gave up on -> the code it gave
   let active = false;
   let dead = false;
   let port = null;
@@ -304,11 +304,12 @@
       const reason = msg.reason && typeof msg.reason === 'object' ? msg.reason : null;
       toHq(msg.listingIds, { reason });
       L.compare?.onTiles(msg.listingIds, { reason });
+      if (reason?.code === 'ip_daily_limit' && Number.isFinite(reason.until)) askAgainAt(reason.until);
       for (const raw of msg.listingIds) {
         const id = String(raw);
         const detail = DETAIL_ID.exec(id);
         if (detail) {
-          if (detailWanted.delete(detail[1])) detailFailed.add(detail[1]);
+          if (detailWanted.delete(detail[1])) detailFailed.set(detail[1], reason?.code);
           continue;
         }
         if (!wanted.has(id)) continue;
@@ -320,6 +321,7 @@
     } else if (msg.type === 'embed-ready') {
       const next = msg.ready === true;
       if (next !== embedReady) { embedReady = next; refreshPillModes(); }
+      askAgain();
     } else if (msg.type === 'embed') {
       const m = embedWaits.get(msg.req);
       if (!m) return;
@@ -519,6 +521,24 @@
     if (pill.note !== (note ?? null)) { pill.note = note ?? null; pill.a.title = pillTitle(pill); }
   }
 
+  const HELD_BACK = new Set(['no_key', 'ip_daily_limit']);
+  const heldBack = (id) => HELD_BACK.has(failReasons.get(id)?.code);
+  let dayTimer = 0;
+
+  function askAgain() {
+    const ids = [...failed].filter(heldBack);
+    const detailIds = [...detailFailed.keys()].filter((id) => HELD_BACK.has(detailFailed.get(id)));
+    if (!ids.length && !detailIds.length) return;
+    for (const id of ids) { failed.delete(id); failReasons.delete(id); }
+    for (const id of detailIds) detailFailed.delete(id);
+    scheduleScan();
+  }
+
+  function askAgainAt(until) {
+    clearTimeout(dayTimer);
+    dayTimer = setTimeout(askAgain, Math.max(0, until - Date.now()));
+  }
+
   // The render state a card's pill shows: '' (nothing to say), 'pending' (asked
   // for, not here yet), 'failed' (the queue gave up), 'done'.
   // 'pending' pulses, so it is kept to a card in view (r.visible, the
@@ -527,7 +547,7 @@
   function renderState(r) {
     const id = r.listingId;
     if (!settings.renderGrid) return '';
-    if (failed.has(id)) return 'failed';
+    if (failed.has(id)) return heldBack(id) ? '' : 'failed';
     if (images.has(id)) return 'done';
     if (!wanted.has(id)) return '';
     return r.visible ? 'pending' : 'waiting';
@@ -1297,7 +1317,8 @@
     // background's own 'embed-ready' reaches only the ports open on the worker
     // that read the key; a worker that slept since took this tab's port with
     // it, so the tab asks again.
-    if ('renderKey' in changes) { L.compare?.replan(); send({ type: 'hello' }); }
+    if ('renderKey' in changes) L.compare?.replan();
+    if ('renderKey' in changes || 'freePictures' in changes) send({ type: 'hello' });
     if (!SETTING_NAMES.some((k) => k in changes)) return;
     chrome.storage.local.get(SETTING_NAMES).then(applySettings, () => {});
   }

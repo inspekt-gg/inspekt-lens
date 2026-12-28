@@ -4,13 +4,15 @@
 //
 //   GET https://inspekt.gg/assets/skins.json   at most once a day, revalidated
 //                                              with its ETag, kept in Cache Storage
-//   GET https://inspekt.gg/api/still?...       one per queued job, the key in
+//   GET https://inspekt.gg/api/still?...       one per queued job, the key, or
+//                                              with no key the free pass, in
 //                                              the x-cs2-key header
 //   POST https://inspekt.gg/api/token          with a secret key, at most about once
 //                                              in 8 minutes: the token the "View in
 //                                              3D" window's frame carries. With no
 //                                              key (ext-free, 10 December 2026): the
-//                                              free pass the same frame carries
+//                                              free pass the same frame and the grid's
+//                                              free pictures carry
 //   the extension's own config.local.json      the optional key file
 //
 // Content scripts talk to it over a port named 'inspekt-lens' (see
@@ -61,7 +63,9 @@
 // token is. A free frame takes no embed commands, so the compare view's
 // viewers, which send them, ask with no mode and get the key's own token or
 // no_key, never a pass. A refused key whose pass is refused too says the key's
-// reason, as before.
+// reason, as before. With no key at all the grid's pictures are asked for with
+// the same pass (1.4.0), once the user has turned Render grid pictures on with
+// no key (lib/settings.js gridOn). A refused key gets no free pictures.
 //
 // THE KEY is the account's secret key (cs2sk_) and nothing else (ext-parity,
 // 10 October 2026). This worker fetches each still with it in x-cs2-key, keeps
@@ -77,7 +81,7 @@
 // background.scripts) and also stops it when idle, so the rule below holds there.
 // Chrome stops an idle extension worker after about 30 seconds and starts it
 // again on the next event, so nothing here may depend on memory surviving:
-// the session count, the stats and a stop or pause the server asked for go to
+// the session count, the stats and a stop, a pause or a used day the server asked for go to
 // chrome.storage.session; the catalog and the stills go to Cache Storage.
 
 import './content/adapter-api.js';
@@ -86,7 +90,7 @@ import { mergeInspect } from './lib/inspect.js';
 import { HQ_VIEWS, ORIGIN, STILL_VIEWS, buildEmbedUrl, buildHqUrls, buildStillUrl, buildStudioUrl, itemFacts, linkNote, pickStillSize, stillView } from './lib/params.js';
 import { COMPARE_MAX, COMPARE_VIEWS, QUALITIES, compareCost, gradeOf, tileSize, tileSub } from './lib/compare.js';
 import { RenderQueue } from './lib/queue.js';
-import { SECRET_SHAPE, SETTINGS_KEYS, isDashboardSender, isFreePass, keyKind, keyPrefix, keySavePatch, maskKey, readSettings } from './lib/settings.js';
+import { SECRET_SHAPE, SETTINGS_KEYS, gridOn, isDashboardSender, isFreePass, keyKind, keyPrefix, keySavePatch, maskKey, readSettings } from './lib/settings.js';
 
 const L = globalThis.__inspektLens;
 const PORT_NAME = 'inspekt-lens';
@@ -120,6 +124,7 @@ const TOKEN_FETCH_MS = 15000;
 // them equal): a window takes a free pass then. Any other refusal, a rate
 // limit or a network error is shown as it is.
 const KEY_REFUSED = new Set(['key_unknown', 'plan_required', 'not_in_plan', 'quota_exceeded']);
+const PASS_REFUSED = new Set(['token_expired', 'token_invalid']);
 
 let settings = readSettings({});
 let keyInfo = { key: '', source: null, kind: 'none' };
@@ -180,12 +185,12 @@ async function init() {
   queue.setCompareConcurrency(settings.compareConcurrency);
   queue.setCap(settings.sessionCap);
   await loadKey();
-  queue.setEnabled(settings.renderGrid);
   // Last, because turning the queue on clears a stop: a stop or pause the
   // server asked for before this worker last slept still holds.
   if (hold && typeof hold === 'object') {
     if (hold.stopped && typeof hold.stopped === 'object') queue.stopped = hold.stopped;
     if (Number(hold.pausedUntil) > Date.now()) queue.pausedUntil = Number(hold.pausedUntil);
+    if (Number(hold.dayUsedUntil) > Date.now()) queue.dayUsedUntil = Number(hold.dayUsedUntil);
     if (hold.lastError && typeof hold.lastError === 'object') queue.lastError = hold.lastError;
   }
   queue.pump();
@@ -194,7 +199,7 @@ async function init() {
 
 // ---- the key ----------------------------------------------------------------------
 // The popup's pasted key wins; config.local.json (created by hand, gitignored)
-// is the fallback; neither means no key, and the queue does nothing.
+// is the fallback; neither means no key, and the grid asks on the free pass.
 async function loadKey() {
   let key = '';
   let source = null;
@@ -209,12 +214,18 @@ async function loadKey() {
   const kind = keyKind(key);
   if (key !== keyInfo.key) embedToken = null;
   keyInfo = kind === 'none' ? { key: '', source: null, kind } : { key, source, kind };
-  // Only the secret key renders; any other kind leaves the queue idle.
+  switchGrid();
+  // The secret key renders, and no key asks on the free pass; any other kind leaves the queue idle.
   queue.setKeyState(kind === 'secret' ? 'ok' : kind);
+}
+
+function switchGrid() {
+  queue.setEnabled(gridOn(settings, keyInfo.kind), settings.renderGrid ? keyRefusal() : null);
 }
 
 // The one kind of key that renders, and that mints the 3D window's tokens.
 const hasSecret = () => keyInfo.kind === 'secret';
+const takesFreePictures = () => keyInfo.kind === 'none' && gridOn(settings, 'none');
 
 async function readConfigKey() {
   try {
@@ -300,8 +311,8 @@ async function mintKeyToken(tag) {
 }
 
 // The free pass is kept and renewed as a token is, and asked for with no key.
-async function freeCredential(fresh) {
-  const usable = (t) => t && isFreePass(t.token) && t.expiresAt - Date.now() > TOKEN_MIN_LEFT_MS;
+async function freeCredential(fresh, refused = null) {
+  const usable = (t) => t && isFreePass(t.token) && t.token !== refused && t.expiresAt - Date.now() > TOKEN_MIN_LEFT_MS;
   if (fresh) {
     freePass = null;
     await chrome.storage.session.set({ lensFree: null }).catch(() => {});
@@ -437,10 +448,28 @@ async function loadCatalog() {
 // ---- the network and the still cache ---------------------------------------------------
 async function requestStill(url, signal) {
   // The secret key goes to /api/still on inspekt.gg and nowhere else.
-  if (!url.startsWith(STILL_PREFIX) || !hasSecret()) throw new Error('refusing to send the key to that URL');
+  if (!url.startsWith(STILL_PREFIX)) throw new Error('refusing to send the key to that URL');
+  if (hasSecret()) return fetchStill(url, keyInfo.key, signal);
+  if (!takesFreePictures()) throw new Error('refusing to ask for a picture with no key');
+  return requestFreeStill(url, signal);
+}
+
+async function requestFreeStill(url, signal, refused = null) {
+  const pass = await freeCredential(false, refused);
+  if (!takesFreePictures()) return requestStill(url, signal);
+  const res = pass.error ? mintRefusal(pass.error) : await fetchStill(url, pass.key, signal);
+  if (res.status !== 200 && hasSecret()) return requestStill(url, signal);
+  return refused === null && PASS_REFUSED.has(res.json?.code) ? requestFreeStill(url, signal, pass.key) : res;
+}
+
+const mintRefusal = ({ code, status = 0, message = '', retryAfter }) => ({
+  status, headers: retryAfter ? { 'retry-after': String(retryAfter) } : {}, payload: null, json: { code, error: message },
+});
+
+async function fetchStill(url, credential, signal) {
   const started = Date.now();
   const res = await fetch(url, {
-    headers: { 'x-cs2-key': keyInfo.key, accept: 'image/webp, application/json' },
+    headers: { 'x-cs2-key': credential, accept: 'image/webp, application/json' },
     signal,
     credentials: 'omit',
     cache: 'no-store',
@@ -451,7 +480,7 @@ async function requestStill(url, signal) {
     const v = res.headers.get(name);
     if (v !== null) headers[name] = v;
   }
-  if (res.status === 200) noteStillMax(headers['x-cs2-still-max']);
+  if (res.status === 200 && credential === keyInfo.key) noteStillMax(headers['x-cs2-still-max']);
   let payload = null;
   let json = null;
   if (String(headers['content-type'] ?? '').toLowerCase().startsWith('image/')) {
@@ -667,17 +696,19 @@ async function onPortMessage(entry, msg) {
     case 'want': {
       // The toggle may have gone on a moment before this worker's own
       // storage listener caught up; look again before dropping the want.
-      if (!settings.renderGrid) await reloadSettings();
+      if (!gridOn(settings, keyInfo.kind)) await reloadSettings();
       if (!settings.renderGrid) return;
       const item = itemOf(msg.item);
       if (!item || item.listingId !== String(msg.listingId)) return;
+      const sub = subId(entry.id, msg.detail === true ? detailId(item.listingId) : item.listingId);
+      if (!gridOn(settings, keyInfo.kind)) { deliverFailure(null, keyRefusal(), [sub]); return; }
       const index = await catalog();
       const row = index ? lookupCatalog(index, item) : null;
       if (!row) return;
       const box = msg.box && typeof msg.box === 'object' ? msg.box : {};
       const size = pickStillSize(Number(box.w), Number(box.h), Number(box.dpr));
       const url = buildStillUrl(item, row, { view: stillView(msg.view ?? settings.view), ...size });
-      queue.want(subId(entry.id, msg.detail === true ? detailId(item.listingId) : item.listingId), url, true);
+      queue.want(sub, url, true);
       return;
     }
     case 'visible':
@@ -736,7 +767,7 @@ function itemOf(raw) {
 
 // ---- compare (extension-compare) ------------------------------------------------------------------
 // The refusal for a key an HQ view or a comparison cannot run with, or null.
-// Only the secret key renders; its pictures arrive as data: URLs, as the
+// Only the secret key renders them; the pictures arrive as data: URLs, as the
 // grid's do.
 function keyRefusal() {
   switch (keyInfo.kind) {
@@ -862,7 +893,7 @@ async function reloadSettings() {
   queue.setConcurrency(settings.concurrency);
   queue.setCompareConcurrency(settings.compareConcurrency);
   queue.setCap(settings.sessionCap);
-  queue.setEnabled(settings.renderGrid);
+  switchGrid();
 }
 
 function onStorageChanged(changes, area) {
@@ -872,8 +903,8 @@ function onStorageChanged(changes, area) {
     if ('renderKey' in changes) {
       await loadKey();
       queue.resume(); // a new key deserves a fresh try after a refusal
-      tellEmbedReady();
     }
+    if ('renderKey' in changes || 'freePictures' in changes) tellEmbedReady();
     publishStats();
   }).catch((err) => console.warn('inspekt-lens:', err));
 }
@@ -889,7 +920,7 @@ function publishStats() {
     statsTimer = 0;
     chrome.storage.session.set({
       lensStats: { ...queue.snapshot(), key: keyStatus(), at: Date.now() },
-      lensHold: { stopped: queue.stopped, pausedUntil: queue.pausedUntil, lastError: queue.lastError },
+      lensHold: { stopped: queue.stopped, pausedUntil: queue.pausedUntil, dayUsedUntil: queue.dayUsedUntil, lastError: queue.lastError },
     }).catch(() => {});
   }, 250);
 }

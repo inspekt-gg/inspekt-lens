@@ -5,8 +5,11 @@
 // the six it needs (renderGrid, viewIn3d, view3dOpens, view, hqButton,
 // compareButton) with the same defaults.
 
+export const FREE_PICTURES_PER_DAY = 20;
+
 export const SETTINGS_DEFAULTS = Object.freeze({
   renderGrid: false, // spends quota, so off until the owner turns it on
+  freePictures: false,
   viewIn3d: true,
   // One render in flight per still worker on the render box, which runs six
   // (deploy/render/compose.yml); CONCURRENCY_MAX lets a user raise it to 8.
@@ -52,6 +55,7 @@ export function readSettings(raw) {
   const cmp = int(r.compareConcurrency);
   return {
     renderGrid: typeof r.renderGrid === 'boolean' ? r.renderGrid : d.renderGrid,
+    freePictures: typeof r.freePictures === 'boolean' ? r.freePictures : d.freePictures,
     viewIn3d: typeof r.viewIn3d === 'boolean' ? r.viewIn3d : d.viewIn3d,
     concurrency: conc === null ? d.concurrency : Math.min(CONCURRENCY_MAX, Math.max(1, conc)),
     sessionCap: cap === null ? d.sessionCap : Math.min(SESSION_CAP_MAX, Math.max(1, cap)),
@@ -62,6 +66,10 @@ export function readSettings(raw) {
     compareConcurrency: cmp === null ? d.compareConcurrency : Math.min(CONCURRENCY_MAX, Math.max(1, cmp)),
   };
 }
+
+export const gridOn = (settings, kind) => settings.renderGrid && (kind !== 'none' || settings.freePictures);
+
+export const gridPatch = (on, kind) => (kind === 'none' ? { renderGrid: on, freePictures: on } : { renderGrid: on });
 
 // ---- the render key -----------------------------------------------------------
 // /api/still's key grammar (render-api.md, Parameters): /^[a-z0-9_-]{4,64}$/i.

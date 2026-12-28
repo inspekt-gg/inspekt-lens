@@ -60,7 +60,10 @@ function requestChecks() {
   ok('  the catalog\'s address is on inspekt.gg', /export const CATALOG_URL = 'https:\/\/inspekt\.gg\/assets\/skins\.json';/.test(CODE['lib/catalog.js']));
   ok('  a still is refused unless its address starts with https://inspekt.gg/api/still?',
     /const STILL_PREFIX = `\$\{ORIGIN\}\/api\/still\?`;/.test(CODE['background.js'])
-      && /async function requestStill\(url, signal\) \{\s*if \(!url\.startsWith\(STILL_PREFIX\) \|\| !hasSecret\(\)\) throw [^\n]*\n[^\n]*\n\s*const res = await fetch\(url, \{/.test(CODE['background.js']));
+      && /async function requestStill\(url, signal\) \{\s*if \(!url\.startsWith\(STILL_PREFIX\)\) throw /.test(CODE['background.js'])
+      && /request: requestStill,/.test(CODE['background.js'])
+      && [...CODE['background.js'].matchAll(/\bfetchStill\(url, /g)].length === 3
+      && [...CODE['background.js'].matchAll(/\brequestFreeStill\(url, signal/g)].length === 3);
   check('  content/main-tap.js passes the page\'s own request on, unchanged', found(/\b(nativeFetch[.(][^;]*)/g), ['content/main-tap.js: nativeFetch.apply(this ?? window, arguments)']);
   check('import(): the extension\'s own files', found(/(?<![.\w])(import\([^)]*\))/g), ['content/isolated.js: import(chrome.runtime.getURL(f)']);
   check('XMLHttpRequest: content/main-tap.js alone, which reads the page\'s', found(/\b(XMLHttpRequest)\b/g), ['content/main-tap.js: XMLHttpRequest']);

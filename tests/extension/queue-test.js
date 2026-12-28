@@ -460,10 +460,15 @@ async function main() {
     q.want('s|A', U(1));
     q.want('s|B', U(2));
     await flush();
-    check('no key: state no_key, no request, no cache read', [q.snapshot().state, net.calls.length, delivered.length], ['no_key', 0, 0]);
-    q.setKeyState('publishable');
+    check('no key, the grid on: the cached one is shown and the other is asked for', [q.snapshot().state, net.calls.length, delivered.length], ['running', 1, 1]);
+  }
+  {
+    const { q, net, cache, delivered } = rig({}, { keyState: 'publishable' });
+    cache.set(U(1), { type: 'image/webp', bytes: BYTES() });
+    q.want('s|A', U(1));
+    q.want('s|B', U(2));
     await flush();
-    check('a publishable key: bad_key, still nothing', [q.snapshot().state, net.calls.length], ['bad_key', 0]);
+    check('a publishable key: bad_key, no request, no cache read', [q.snapshot().state, net.calls.length, delivered.length], ['bad_key', 0, 0]);
     q.setKeyState('ok');
     await flush();
     check('a secret key: the cached one is shown and the other is asked for', [delivered.length, net.calls.length], [1, 1]);
@@ -477,6 +482,69 @@ async function main() {
     check('the toggle off aborts what is in flight and empties the queue',
       [net.calls.every((c) => c.aborted), q.jobs.size, q.subs.size, q.snapshot().state], [true, 0, 0, 'off']);
     ok('  and takes no new work', q.want('s|C', U(3)) === false && q.jobs.size === 0);
+  }
+  {
+    const { q, net, failed } = rig();
+    q.want('s|A', U(1));
+    q.want('t|A', U(1));
+    await flush();
+    q.setEnabled(false, { status: 0, code: 'no_key' });
+    check('turned off with a reason (the key was removed), it tells every card that waited',
+      [net.calls[0].aborted, failed], [true, [{ url: U(1), reason: { status: 0, code: 'no_key' }, subIds: ['s|A', 't|A'] }]]);
+  }
+
+  console.log('\n11. the free pictures of the day (1.4.0)');
+  const HOUR = 3600 * 1000;
+  const USED = (retryAfter) => ERR(429, 'ip_daily_limit', retryAfter);
+  {
+    const { q, clock, net, cache, delivered, failed } = rig({ concurrency: 2 }, { keyState: 'none' });
+    for (const n of [1, 2, 3]) q.want(`s|${n}`, U(n));
+    await flush();
+    await net.calls[0].respond(USED(7200));
+    const until = clock.now() + 2 * HOUR;
+    const reason = { status: 429, code: 'ip_daily_limit', until };
+    check('ip_daily_limit with no key: day_used, and what waits is given back with when it ends',
+      [q.snapshot().state, failed.map((f) => f.reason), failed.map((f) => f.subIds[0]).sort()], ['day_used', [reason, reason], ['s|1', 's|3']]);
+    check('  no card counts as failed', q.snapshot().failed, 0);
+    await net.open()[0].respond(OK());
+    check('  a picture already on its way is still shown', [delivered.length, q.snapshot().state], [1, 'day_used']);
+    cache.set(U(8), { type: 'image/webp', bytes: BYTES() });
+    q.want('s|8', U(8));
+    q.want('s|9', U(9));
+    await flush();
+    check('  later the same day: a kept picture is shown, a new one is given back, and no request goes',
+      [delivered.at(-1).fromCache, failed.at(-1).subIds, net.calls.length], [true, ['s|9'], 2]);
+    q.setEnabled(false);
+    check('  the grid turned off reads off', q.snapshot().state, 'off');
+    q.setEnabled(true);
+    q.resume();
+    q.want('s|9', U(9));
+    await flush();
+    check('  off and on again and Retry now do not ask again', [q.snapshot().state, net.calls.length], ['day_used', 2]);
+    await clock.advance(2 * HOUR);
+    q.want('s|9', U(9));
+    await flush();
+    check('  after the Retry-After it asks again', [q.snapshot().state, net.calls.length], ['running', 3]);
+  }
+  {
+    const { q, clock, net } = rig({}, { keyState: 'none' });
+    q.want('s|1', U(1));
+    await flush();
+    await net.calls[0].respond(USED());
+    check('with no Retry-After the day ends at the next 00:00 UTC', q.dayUsedUntil, 24 * HOUR);
+    ok('  which is ahead', q.dayUsedUntil > clock.now());
+    q.setKeyState('ok');
+    q.want('s|1', U(1));
+    await flush();
+    check('a saved key ends the stop at once', [q.snapshot().state, q.dayUsedUntil, net.calls.length], ['running', 0, 2]);
+  }
+  {
+    const { q, net, failed } = rig({}, { keyState: 'none' });
+    q.want('s|hq:front:1', U(1), true, { always: true });
+    q.want('s|cmp:1', U(2), true, { lane: 'compare' });
+    await flush();
+    check('with no key an HQ side and a compare tile are refused with no_key, and no request goes',
+      [failed.map((f) => f.reason.code), net.calls.length], [['no_key', 'no_key'], 0]);
   }
 }
 
@@ -513,9 +581,10 @@ async function settings() {
       && !/kind === 'publishable' \|\| key\.kind === 'secret'/.test(popupJs));
   ok('  and its field asks for the secret key', /placeholder="Paste your secret key \(cs2sk_\)"/.test(popup) && !/cs2pk_/.test(popup));
   const bg = fs.readFileSync(path.join(REPO, 'extension', 'background.js'), 'utf8');
-  ok('the background renders and mints only with a secret key: a stored cs2pk_ makes no request',
+  ok('the background renders and mints with a secret key, or with no key at all: a stored cs2pk_ makes no request',
     /queue\.setKeyState\(kind === 'secret' \? 'ok' : kind\)/.test(bg) && /const hasSecret = \(\) => keyInfo\.kind === 'secret';/.test(bg)
-      && /mode !== 'free' && hasSecret\(\)/.test(bg) && /!hasSecret\(\)\) throw/.test(bg)
+      && /mode !== 'free' && hasSecret\(\)/.test(bg) && /if \(!takesFreePictures\(\)\) throw/.test(bg)
+      && /const takesFreePictures = \(\) => keyInfo\.kind === 'none' && gridOn\(settings, 'none'\);/.test(bg)
       && !/loadInTab|stillUrlWithKey|'publishable'/.test(bg));
   ok('  and the key is sent to no tab and logged nowhere',
     !/post\([^)]*keyInfo\.key/.test(bg) && !/console\.[a-z]+\([^)]*(keyInfo\.key|secret\b)/.test(bg));
@@ -855,33 +924,265 @@ async function freePass() {
   }
 }
 
+async function freePictures() {
+  console.log('\n18b. the grid on the free pass (1.4.0)');
+  const ROWS = require('./skins-fixture.json');
+  const SECRET = 'cs2sk_' + '0'.repeat(48);
+  const PASS = (n) => 'cs2xf_' + String(n).padStart(50, 'A');
+  const HOUR = 3600 * 1000;
+  const JSON_HEAD = { 'content-type': 'application/json' };
+  const t0 = Date.UTC(2026, 11, 28, 22);
+  let now = t0;
+  const realNow = Date.now;
+  const realWarn = console.warn;
+  Date.now = () => now;
+  console.warn = () => {};
+  let calls = [];
+  let mint = null;
+  let still = null;
+  let minted = 0;
+  const kept = new Map();
+  const cacheOf = (name) => ({
+    match: async (url) => (name.includes('stills') ? kept.get(String(url.url ?? url))?.clone() : undefined),
+    put: async (url, res) => { if (name.includes('stills')) kept.set(String(url), res); },
+    keys: async () => [], delete: async (url) => kept.delete(String(url)),
+  });
+  globalThis.caches = { open: async (name) => cacheOf(name), delete: async () => true };
+  globalThis.chrome = { storage: { session: { set: async () => {} } } };
+  const refusal = (status, code, headers = {}) => new Response(JSON.stringify({ error: `refused: ${code}`, code }), { status, headers: { ...JSON_HEAD, ...headers } });
+  const picture = () => new Response(new Uint8Array([82, 73, 70, 70]), { status: 200, headers: { 'content-type': 'image/webp', 'x-cs2-counted': '1' } });
+  globalThis.fetch = async (url, init) => {
+    const u = new URL(String(url));
+    if (u.pathname === '/assets/skins.json') return new Response(JSON.stringify(ROWS), { status: 200 });
+    if (u.protocol === 'chrome-extension:') return new Response('', { status: 404 });
+    const call = { path: u.pathname, key: init.headers['x-cs2-key'] ?? null, u, init };
+    calls.push(call);
+    if (u.pathname === '/api/token') {
+      const scripted = mint?.(call);
+      if (scripted) return scripted;
+      minted++;
+      return new Response(JSON.stringify({ ok: true, token: PASS(minted), free: true, expiresAt: new Date(now + 600_000).toISOString() }), { status: 200, headers: JSON_HEAD });
+    }
+    return (await still?.(call)) ?? picture();
+  };
+  let seq = 0;
+  let session = {};
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const seen = () => calls.map((c) => [c.path, c.key]);
+  let messages = 0;
+  const quiet = async () => {
+    const mark = () => `${calls.length} ${messages}`;
+    for (let still = 0, last = mark(); still < 50; still++) {
+      await flush();
+      if (mark() !== last) { last = mark(); still = 0; }
+    }
+  };
+
+  async function worker(local, { restart = false } = {}) {
+    await wait(300);
+    calls = [];
+    if (!restart) { session = {}; kept.clear(); mint = null; still = null; minted = 0; now = t0; }
+    let onConnect = null;
+    let onMessage = null;
+    let onChanged = null;
+    const listen = () => ({ addListener() {} });
+    const area = (box) => ({
+      get: async (keys) => Object.fromEntries([].concat(keys).filter((k) => k in box).map((k) => [k, box[k]])),
+      set: async (o) => { Object.assign(box, JSON.parse(JSON.stringify(o))); },
+    });
+    globalThis.chrome = {
+      runtime: { id: 'lens', getURL: (p) => `chrome-extension://lens/${p}`, getPlatformInfo: async () => ({}), onConnect: { addListener: (f) => { onConnect = f; } }, onMessage: { addListener: (f) => { onMessage = f; } } },
+      storage: { onChanged: { addListener: (f) => { onChanged = f; } }, local: area(local), session: area(session) },
+    };
+    await import(`${pathToFileURL(path.join(REPO, 'extension', 'background.js')).href}?pictures${++seq}`);
+    const posted = [];
+    let onMsg = null;
+    onConnect({
+      name: 'inspekt-lens', sender: { id: 'lens', tab: { id: 1 }, origin: 'https://csfloat.com', url: 'https://csfloat.com/search' },
+      onMessage: { addListener: (f) => { onMsg = f; } }, onDisconnect: listen(), postMessage: (m) => { messages++; posted.push(m); }, disconnect() {},
+    });
+    const itemAt =(n) => ({ listingId: `l${n}`, defIndex: 7, paintIndex: 282, float: 0.2 + n / 100 });
+    return {
+      posted,
+      of: (type) => posted.filter((m) => m.type === type),
+      async want(...ns) {
+        for (const n of ns) onMsg({ type: 'want', listingId: `l${n}`, item: itemAt(n), box: { w: 256, h: 192, dpr: 1 }, view: 'hero' });
+        await quiet();
+      },
+      async hq(n) { onMsg({ type: 'hq', listingId: `l${n}`, item: itemAt(n) }); await quiet(); },
+      async store(next) {
+        const changes = Object.fromEntries(Object.keys(next).map((k) => [k, { newValue: next[k] }]));
+        for (const [k, v] of Object.entries(next)) if (v === undefined) delete local[k]; else local[k] = v;
+        onChanged(changes, 'local');
+        await quiet();
+      },
+      state: () => new Promise((done) => onMessage({ type: 'status' }, { id: 'lens', url: 'chrome-extension://lens/popup.html' }, (r) => done(r.stats.state))),
+    };
+  }
+
+  try {
+    let w = await worker({});
+    await w.want(1);
+    await w.hq(1);
+    check('no key and the switch off: no pass is asked for and no picture', [seen(), await w.state()], [[], 'off']);
+    check('  HQ says it needs a key', w.of('failed').map((m) => m.reason.code), ['no_key']);
+
+    w = await worker({ renderGrid: true });
+    await w.want(1);
+    check('a switch left on from a key that is gone asks for no pass and no picture', [seen(), await w.state()], [[], 'off']);
+    check('  and the card is told no_key', w.of('failed').map((m) => [m.listingIds, m.reason.code]), [[['l1'], 'no_key']]);
+
+    await w.store({ freePictures: true });
+    check('turned on in the popup, every tab hears it so its cards ask again', w.of('embed-ready').length, 1);
+    await w.want(1, 2);
+    const stills = calls.filter((c) => c.path === '/api/still');
+    check('no key and the switch on: one pass, minted with no key, and both pictures asked for with it in x-cs2-key',
+      [calls.filter((c) => c.path === '/api/token').map((c) => c.key), stills.map((c) => c.key)], [[null], [PASS(1), PASS(1)]]);
+    check('  the address carries no key and asks for the grid\'s size and background',
+      stills.map(({ u }) => [u.searchParams.has('key'), u.href.includes('cs2xf_'), u.searchParams.get('w'), u.searchParams.get('h'), u.searchParams.get('bg')]),
+      [[false, false, '320', '240', 'transparent'], [false, false, '320', '240', 'transparent']]);
+    check('  sent with no cookies and no referrer', stills.map(({ init }) => [init.credentials, init.referrerPolicy]), [['omit', 'no-referrer'], ['omit', 'no-referrer']]);
+    check('  and both cards get their picture', w.of('image').map((m) => m.listingIds[0]).sort(), ['l1', 'l2']);
+    await w.hq(1);
+    check('  HQ still says it needs a key and asks for nothing', [w.of('failed').at(-1).reason.code, calls.length], ['no_key', 3]);
+    ok('  no message to the tab carries the pass', !JSON.stringify(w.posted).includes('cs2xf_'));
+
+    w = await worker({ renderGrid: true, freePictures: true });
+    session.lensFree = { token: PASS(9), expiresAt: now + 9 * 60_000 };
+    still = (c) => (c.key === PASS(9) ? refusal(401, 'token_invalid') : null);
+    await w.want(1, 2, 3);
+    check('a pass the server no longer takes is replaced once for all the cards that had it, and each is asked for again',
+      [calls.filter((c) => c.path === '/api/token').length, calls.filter((c) => c.key === PASS(9)).length, calls.filter((c) => c.key === PASS(1)).length, w.of('image').length], [1, 3, 3, 3]);
+    still = () => refusal(401, 'token_expired');
+    calls = [];
+    await w.want(4);
+    check('  a second refusal in a row stops the queue: two requests, no more',
+      [calls.filter((c) => c.path === '/api/still').length, await w.state()], [2, 'stopped']);
+
+    w = await worker({ renderGrid: true, freePictures: true });
+    mint = () => refusal(403, 'free_unavailable');
+    await w.want(1);
+    check('a refused mint stops the queue with its code and asks for no picture', [seen(), await w.state()], [[['/api/token', null]], 'stopped']);
+
+    const local = { renderGrid: true, freePictures: true };
+    w = await worker(local);
+    await w.want(1);
+    still = () => refusal(429, 'ip_daily_limit', { 'retry-after': '7200' });
+    await w.want(2);
+    const reason = { status: 429, code: 'ip_daily_limit', until: t0 + 2 * HOUR };
+    check('the day\'s pictures used: the card is told, with 00:00 UTC, and the state is day_used', [w.of('failed').map((m) => [m.listingIds, m.reason]), await w.state()], [[[['l2'], reason]], 'day_used']);
+    calls = [];
+    await w.want(3);
+    check('  the next card asks for no picture', [seen(), w.of('failed').at(-1).listingIds], [[], ['l3']]);
+    w = await worker(local, { restart: true });
+    await w.want(4);
+    check('  nor after the worker restarts', [seen(), await w.state(), w.of('failed').at(-1).reason], [[], 'day_used', reason]);
+    await w.want(1);
+    check('  a picture kept from earlier in the day is still shown', [seen(), w.of('image').map((m) => [m.listingIds[0], m.fromCache])], [[], [['l1', true]]]);
+    still = null;
+    await w.store({ renderKey: SECRET });
+    await w.want(5);
+    check('  a saved key ends it: the picture is asked for with the key', [seen(), await w.state()], [[['/api/still', SECRET]], 'running']);
+
+    w = await worker(local, { restart: true });
+    await w.store({ renderKey: undefined });
+    still = () => refusal(429, 'ip_daily_limit', { 'retry-after': '7200' });
+    await w.want(6);
+    now = t0 + 2 * HOUR + 1000;
+    w = await worker(local, { restart: true });
+    still = null;
+    await w.want(7);
+    check('  and after 00:00 UTC a new worker asks again', [calls.some((c) => c.path === '/api/still' && c.key?.startsWith('cs2xf_')), await w.state()], [true, 'running']);
+
+    w = await worker({ renderGrid: true, freePictures: true, renderKey: SECRET });
+    still = () => refusal(401, 'key_unknown');
+    await w.want(1, 2);
+    const refusedCalls = seen();
+    calls = [];
+    await w.want(3);
+    check('a refused key stops the queue and never turns to the free pass',
+      [refusedCalls.every(([p, k]) => p === '/api/still' && k === SECRET), seen(), await w.state()], [true, [], 'stopped']);
+    w = await worker({ renderGrid: true, freePictures: true, renderKey: 'cs2pk_' + '0'.repeat(32) });
+    await w.want(1);
+    check('  nor does a stored publishable key', [seen(), await w.state()], [[], 'bad_key']);
+
+    w = await worker({ renderGrid: true, freePictures: true });
+    let answer = null;
+    still = (c) => (c.key === SECRET ? null : new Promise((r) => { answer = r; }));
+    await w.want(1);
+    await w.store({ renderKey: SECRET });
+    answer(refusal(429, 'ip_daily_limit', { 'retry-after': '7200' }));
+    await quiet();
+    check('a key saved while a free picture is out: its refusal is not kept, and the picture is asked for with the key',
+      [seen().at(-1), w.of('image').length, await w.state()], [['/api/still', SECRET], 1, 'running']);
+
+    w = await worker({ renderGrid: true, renderKey: SECRET });
+    still = () => new Promise(() => {});
+    await w.want(1);
+    await w.store({ renderKey: undefined });
+    check('the key removed while a card waits: the card is told no_key, and no free picture is asked for',
+      [w.of('failed').map((m) => [m.listingIds, m.reason.code]), seen(), await w.state()], [[[['l1'], 'no_key']], [['/api/still', SECRET]], 'off']);
+  } finally {
+    await wait(300);
+    Date.now = realNow;
+    console.warn = realWarn;
+    delete globalThis.chrome;
+  }
+}
+
 async function popupNoKey() {
   console.log('\n19. the popup with no key');
   const els = {};
   globalThis.document = {
-    getElementById: (id) => (els[id] ??= { style: {}, textContent: '', className: '', value: '', hidden: false, addEventListener() {} }),
+    getElementById: (id) => (els[id] ??= { style: {}, textContent: '', className: '', value: '', hidden: false, on: {}, addEventListener(type, f) { this.on[type] = f; } }),
     querySelectorAll: () => [],
   };
   let local = {};
+  const saved = [];
   let changed = null;
   let status = null;
   globalThis.chrome = {
     runtime: { getManifest: () => ({ host_permissions: [] }), sendMessage: async () => status },
-    storage: { onChanged: { addListener: (f) => { changed = f; } }, local: { get: async () => ({ ...local }), set: async () => {} }, session: { get: async () => ({}), set: async () => {} } },
+    storage: { onChanged: { addListener: (f) => { changed = f; } }, local: { get: async () => ({ ...local }), set: async (o) => { saved.push(o); } }, session: { get: async () => ({}), set: async () => {} } },
     tabs: { query: async () => [] },
   };
   await import(`${pathToFileURL(path.join(REPO, 'extension', 'popup.js')).href}?nokey`);
   await new Promise((resolve) => setImmediate(resolve));
   await new Promise((resolve) => setImmediate(resolve));
   const popup = fs.readFileSync(path.join(REPO, 'extension', 'popup.html'), 'utf8');
-  const withKey = (kind) => changed({ lensStats: { newValue: { state: 'idle', key: { source: kind === 'none' ? null : 'popup', masked: kind === 'none' ? '' : 'cs2sk_…', kind } } } }, 'session');
+  const withKey = (kind, stats = { state: 'idle' }) => changed({ lensStats: { newValue: { ...stats, key: { source: kind === 'none' ? null : 'popup', masked: kind === 'none' ? '' : 'cs2sk_…', kind } } } }, 'session');
   const opensNote = () => els.opensNote.textContent;
-  const FREE = 'The 3D view is free. Grid renders, HQ and Compare come with Lens.';
+  const FREE = '20 free pictures a day without a key.';
+  const USED = 'Today\'s 20 free pictures are used. They restart at 00:00 UTC. Lens has 5,000 a month for $5.';
+  const store = async (next) => {
+    local = next;
+    changed(Object.fromEntries(Object.keys(next).map((k) => [k, { newValue: next[k] }])), 'local');
+    await new Promise((resolve) => setImmediate(resolve));
+  };
   withKey('none');
-  check('no key: the first card says the 3D view is free and what comes with Lens', els.renderNote.textContent, FREE);
-  check('  the Render grid pictures switch stays off and cannot be turned on', els.renderGrid.disabled, true);
+  check('no key: the first card says how many pictures a day are free', els.renderNote.textContent, FREE);
+  check('  the Render grid pictures switch is off and can be turned on', [els.renderGrid.checked, els.renderGrid.disabled], [false, false]);
+  await store({ renderGrid: true });
+  check('  it reads off for a grid left on from a key that is gone', els.renderGrid.checked, false);
+  els.renderGrid.on.change({ target: { checked: true } });
+  check('  turned on, it stores the grid and the choice of free pictures', saved.pop(), { renderGrid: true, freePictures: true });
+  await store({ renderGrid: true, freePictures: true });
+  check('  and reads on', els.renderGrid.checked, true);
+  els.renderGrid.on.change({ target: { checked: false } });
+  check('  turned off, it clears both', saved.pop(), { renderGrid: false, freePictures: false });
+  withKey('none', { state: 'day_used', error: null });
+  check('  the day used: the note says so, when they start again and what Lens has', els.renderNote.textContent, USED);
+  check('  with the line under the numbers and no Retry now', [els.state.textContent, els.resume.hidden], ['Paused until 00:00 UTC.', true]);
+  ok('  in two lines at 260 px', USED.length <= 95);
+  withKey('none', { state: 'stopped', error: { status: 403, code: 'free_unavailable' } });
+  check('  switched off on the server: the line says so', els.state.textContent, 'The free pictures are switched off for now.');
+  withKey('none', { state: 'stopped', error: { status: 402, code: 'not_in_plan' } });
+  check('  any other refusal names inspekt.gg and Retry now, and no key', [els.state.textContent, els.resume.hidden],
+    ['Stopped: inspekt.gg refused the free pictures (402 not_in_plan). Press Retry now.', false]);
+  await store({});
+  withKey('none');
   check('  the 3D note names the viewer and ctrl-click and nothing about a key', opensNote(), 'The 3D viewer over the listing. Ctrl-click opens a tab.');
-  ok('  neither note says "key", "needs" or "until"', !/key|needs|until/i.test(`${els.renderNote.textContent} ${opensNote()}`));
+  ok('  neither note says "needs" or "until", and the 3D one has no "key"', !/needs|until/i.test(`${els.renderNote.textContent} ${opensNote()}`) && !/key/i.test(opensNote()));
   check('  Connect to inspekt.gg is shown, with the dashboard link and the plan line hidden',
     [els.connectRow.hidden, els.dashLink.hidden, els.keyPlans.hidden], [false, true, true]);
   ok('  and its button reads Connect to inspekt.gg', /<button id="connect"[^>]*>Connect to inspekt\.gg<\/button>/.test(popup));
@@ -895,6 +1196,8 @@ async function popupNoKey() {
     ["Queues renders on the inspekt.gg farm. Every render spends the key's monthly quota.",
       'The 3D viewer over the listing: one embed view per item a day on the key. Ctrl-click opens a tab.']);
   check('  and Connect is hidden for it', [els.connectRow.hidden, els.dashLink.hidden], [true, false]);
+  els.renderGrid.on.change({ target: { checked: true } });
+  check('  its switch stores the grid alone', saved.pop(), { renderGrid: true });
   local = { view3dOpens: 'tab' };
   await changed({ view3dOpens: { newValue: 'tab' } }, 'local');
   await new Promise((resolve) => setImmediate(resolve));
@@ -910,6 +1213,7 @@ main()
   .then(connectWorker)
   .then(popupStopped)
   .then(freePass)
+  .then(freePictures)
   .then(popupNoKey)
   .catch((err) => { score.fail++; console.log(`  FAIL  ${err.stack}`); })
   .finally(() => process.exit(report() ? 1 : 0));

@@ -245,6 +245,43 @@ async function main() {
     check('  and Steam\'s pictures come back when it is switched off', [picture.getAttribute('style'), large.getAttribute('src')], [own, 'https://community.steamstatic.com/economy/image/OPEN']);
   }
 
+  console.log('\n6b. the free pictures of the day are used, or there is no key');
+  {
+    const doc = docWith('grid', 'item');
+    const [first, second] = doc.querySelectorAll('.card');
+    for (const card of [first, second]) card.querySelector('[style*="--bg-image"]').rect = { width: 256, height: 128 };
+    doc.querySelector('#slide-open img').rect = { width: 512, height: 384 };
+    const pictures = () => JSON.stringify([...doc.querySelectorAll('[style*="--bg-image"]').map((el) => el.getAttribute('style')), doc.querySelector('#slide-open img').getAttribute('src')]);
+    const own = pictures();
+    const { rt } = await runtimeOn(doc, { renderGrid: true }, items, () => 'ak47_x');
+    const state = (card) => card.querySelector('inspekt-lens-3d').shadow.querySelector('a').getAttribute('data-state');
+    const asked = () => rt.take('want').map((w) => (w.detail ? `detail:${w.listingId}` : w.listingId)).sort();
+    rt.seen(first, true);
+    const [cardId, detailId] = asked();
+    check('the card and the open item are asked for, and the button waits', [cardId, detailId, state(first)], [FIRST_ID, `detail:${SECOND_ID}`, 'pending']);
+    const until = Date.now() + 2 * 3600 * 1000;
+    const fail = async (reason, ids = [cardId, detailId]) => { rt.say({ type: 'failed', listingIds: ids, reason }); await rt.flush(); };
+    await fail({ status: 429, code: 'ip_daily_limit', until });
+    check('ip_daily_limit: the button says nothing of it and Steam\'s pictures are as they were', [state(first), pictures() === own], [null, true]);
+    await rt.mutated();
+    check('  the next scan asks for nothing', asked(), []);
+    check('  one timer waits for 00:00 UTC', rt.longTimers().map((ms) => Math.round(ms / 60_000)), [120]);
+    await rt.runLongTimers();
+    check('  and then both are asked for again', asked(), [cardId, detailId]);
+    await fail({ status: 0, code: 'no_key' });
+    check('no_key: the button says nothing of it either, and nothing is asked for', [state(first), asked()], [null, []]);
+    rt.say({ type: 'embed-ready', ready: true });
+    await rt.flush();
+    check('  until the background says the key or the switch changed', asked(), [cardId, detailId]);
+    await fail({ status: 400, code: 'bad_request' });
+    rt.say({ type: 'embed-ready', ready: true });
+    await rt.flush();
+    check('any other failure is shown, and is not asked for again by that', [state(first), asked()], ['failed', []]);
+    rt.take('hello');
+    await rt.change({ freePictures: true });
+    check('the free pictures turned on in the popup: the tab says hello, which the background answers', rt.take('hello').length, 1);
+  }
+
   console.log('\n7. Compare on a list row');
   {
     for (const f of ['theme.js', 'modal.js', 'compare.js']) await import(fileUrl('extension', 'content', f));

@@ -169,7 +169,7 @@ async function startRuntime({ doc, settings, dpr = 1, href = 'https://tradeit.gg
     NodeFilter: { SHOW_TEXT: 4 },
     CustomEvent: class { constructor(type) { this.type = type; } },
     getComputedStyle: (el) => ({ position: el?.position ?? 'static', marginRight: '0px' }),
-    setTimeout: (fn) => { const id = ++timerSeq; timers.set(id, fn); return id; },
+    setTimeout: (fn, ms = 0) => { const id = ++timerSeq; timers.set(id, { fn, ms }); return id; },
     clearTimeout: (id) => { timers.delete(id); },
   });
   ctx.window = win;
@@ -183,20 +183,24 @@ async function startRuntime({ doc, settings, dpr = 1, href = 'https://tradeit.gg
   L.modal = modal ?? { open: () => ({ close() {} }) };
   run('content/runtime.js');
   const settle = async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r)); };
+  const LONG_MS = 10 * 60 * 1000;
+  const run1 = async (id) => { const { fn } = timers.get(id); timers.delete(id); fn(); await settle(); };
   const flush = async () => {
     await settle();
-    for (let n = 0; n < 20 && timers.size; n++) {
-      const [id, fn] = [...timers][0];
-      timers.delete(id);
-      fn();
-      await settle();
+    for (let n = 0; n < 20; n++) {
+      const due = [...timers].find(([, t]) => t.ms < LONG_MS);
+      if (!due) return;
+      await run1(due[0]);
     }
   };
+  const long = () => [...timers].filter(([, t]) => t.ms >= LONG_MS);
   return {
     L,
     sent,
     take: (type) => { const out = sent.filter((m) => m.type === type); for (const m of out) sent.splice(sent.indexOf(m), 1); return out; },
     flush,
+    longTimers: () => long().map(([, t]) => t.ms),
+    async runLongTimers() { for (const [id] of long()) await run1(id); await flush(); },
     items(raw) {
       onWindowMessage({ source: win, origin: url.origin, data: { channel: L.CHANNEL, kind: 'items', items: raw } });
     },

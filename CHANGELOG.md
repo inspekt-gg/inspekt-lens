@@ -1,6 +1,13 @@
 # Changelog
 
-Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4. 1.3.0 is in the review of the stores, and its date is that of this source.
+Dates are those of the Firefox release. 1.0.3 was not published. Its changes are in 1.0.4. 1.3.0 is live on Firefox since 27 December. At Chrome, 1.4.0 replaces it in review. At Edge it was not published. 1.4.0 goes to all three stores, and its date is that of this source.
+
+## 1.4.0 - 2026-12-28
+
+- Without a key, Lens shows 20 of our pictures a day over marketplace listings and Steam inventory items. Turn on Render grid pictures in the popup first. It starts off.
+- At the limit it stops until 00:00 UTC, and the other items keep the site's picture. HQ and Compare need a key.
+- Trade offers still get the 3D button alone.
+- No new permissions or site access.
 
 ## 1.3.0 - 2026-12-27
 

@@ -23,7 +23,7 @@ function main() {
   try { m = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8')); } catch (err) { console.log(`  ${err.message}`); }
   ok('manifest.json is valid JSON', m);
   if (!m) return;
-  check('Manifest V3, named Inspekt Lens at version 1.3.0', [m.manifest_version, m.name, m.version], [3, 'Inspekt Lens', '1.3.0']);
+  check('Manifest V3, named Inspekt Lens at version 1.4.0', [m.manifest_version, m.name, m.version], [3, 'Inspekt Lens', '1.4.0']);
   ok('a description of 132 characters or fewer (the Chrome Web Store limit) that does not call it a local build', typeof m.description === 'string' && m.description.length <= 132 && !/local|never published/i.test(m.description));
   check('a module service worker', [m.background?.service_worker, m.background?.type], ['background.js', 'module']);
   check('  and the same file as background.scripts, for Firefox (Chrome 121 and later ignores scripts beside a service worker)', m.background?.scripts, ['background.js']);
